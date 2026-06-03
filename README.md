@@ -1,9 +1,6 @@
 
 # Agentic System Architectures: Linear vs. Orchestrator
 
-**Course:** COMP1029 / COMP1011 (Işık Üniversitesi)  
-**Team Members:** Merve Alar & Ayşe Korkut  
-
 ## 📌 Project Overview
 This repository contains an experimental framework for evaluating and improving multi-agent AI architectures. We implemented and compared two distinct systems designed to automate the Software Development Lifecycle (SDLC). The primary goal was to identify the weaknesses of a baseline system and introduce architectural improvements to enhance reliability, quality assurance, and system coordination.
 
