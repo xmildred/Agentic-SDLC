@@ -1,0 +1,97 @@
+{
+  "bom": [
+    {
+      "component": "Microcontroller",
+      "name": "ATmega328P-PU (DIP-28)",
+      "quantity": 1,
+      "notes": "8-bit AVR, 32KB Flash, 2KB SRAM, 1KB EEPROM, 6x 10-bit ADC, Operates at 5V, 23 programmable I/O lines"
+    },
+    {
+      "component": "Crystal Oscillator",
+      "name": "16MHz Crystal",
+      "quantity": 1,
+      "notes": "For MCU clock stability and timing"
+    },
+    {
+      "component": "Capacitor (Ceramic)",
+      "name": "22pF Ceramic Capacitor",
+      "quantity": 2,
+      "notes": "Load capacitors for the 16MHz crystal"
+    },
+    {
+      "component": "Capacitor (Ceramic)",
+      "name": "0.1uF Ceramic Capacitor",
+      "quantity": 1,
+      "notes": "MCU VCC bypass capacitor for noise reduction"
+    },
+    {
+      "component": "Power Connector",
+      "name": "USB Micro-B Receptacle",
+      "quantity": 1,
+      "notes": "Input for 5V DC power from standard USB wall charger"
+    },
+    {
+      "component": "Capacitor (Electrolytic)",
+      "name": "10uF Electrolytic Capacitor",
+      "quantity": 1,
+      "notes": "Input power supply decoupling/smoothing"
+    },
+    {
+      "component": "Diode",
+      "name": "1N4001 (or similar general-purpose rectifier diode)",
+      "quantity": 1,
+      "notes": "Reverse polarity protection for 5V input"
+    },
+    {
+      "component": "Sensor",
+      "name": "Capacitive Soil Moisture Sensor Module",
+      "quantity": 1,
+      "notes": "5V compatible, analog voltage output (e.g., 0-5V or 0-3.3V depending on module variant, will be connected to ADC)"
+    },
+    {
+      "component": "LED",
+      "name": "Red LED (5mm)",
+      "quantity": 1,
+      "notes": "Indicator for moisture below threshold"
+    },
+    {
+      "component": "LED",
+      "name": "Green LED (5mm)",
+      "quantity": 1,
+      "notes": "Indicator for moisture at or above threshold"
+    },
+    {
+      "component": "Resistor",
+      "name": "220 Ohm Resistor (1/4W)",
+      "quantity": 2,
+      "notes": "Current limiting for Red LED and Green LED (assuming ~20mA current at 5V supply)"
+    }
+  ],
+  "pin_map": {
+    "ATmega328P-PU": {
+      "VCC": "Pin 7, Pin 20 (AVCC)",
+      "GND": "Pin 8, Pin 22",
+      "Clock_Input": "Pin 9 (XTAL1), Pin 10 (XTAL2) for 16MHz Crystal",
+      "Soil_Moisture_Sensor_Analog_Out": "PC0 (ADC0) - Pin 23 (Analog Input)",
+      "Red_LED_Control": "PB0 (Digital Output) - Pin 14",
+      "Green_LED_Control": "PB1 (Digital Output) - Pin 15"
+    },
+    "USB_Micro-B_Receptacle": {
+      "VBUS": "Connected to main 5V power rail (after diode and capacitor)",
+      "GND": "Connected to system ground"
+    },
+    "Capacitive_Soil_Moisture_Sensor_Module": {
+      "VCC": "Connected to MCU 5V power rail",
+      "GND": "Connected to MCU GND",
+      "Analog_Out": "Connected to ATmega328P PC0 (ADC0)"
+    },
+    "Red_LED": {
+      "Anode": "Connected via 220 Ohm Resistor to ATmega328P PB0",
+      "Cathode": "Connected to system GND"
+    },
+    "Green_LED": {
+      "Anode": "Connected via 220 Ohm Resistor to ATmega328P PB1",
+      "Cathode": "Connected to system GND"
+    }
+  }
+}

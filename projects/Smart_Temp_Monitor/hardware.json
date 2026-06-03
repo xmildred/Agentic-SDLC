@@ -1,0 +1,72 @@
+{
+  "MCU": {
+    "Part Number": "STM32L031K6T6",
+    "Architecture": "ARM Cortex-M0+",
+    "Flash Memory": "32 KB",
+    "RAM": "8 KB",
+    "Operating Voltage": "1.8V - 3.6V (nominally 3.3V)",
+    "Key Features": "Ultra-low-power, RTC for scheduled wakeups, multiple timers, I2C, SPI, UART, ADC",
+    "Package": "LQFP-32 / QFN-32",
+    "Pin Map": {
+      "I2C1_SDA": "PB7",
+      "I2C1_SCL": "PB6",
+      "SWDIO": "PA13",
+      "SWCLK": "PA14",
+      "GPIO_LED_INDICATOR": "PA5",
+      "ADC_VBAT_MONITOR": "PA1",
+      "Wakeup_Pin": "PA0"
+    }
+  },
+  "Battery": {
+    "Type": "Lithium Polymer (LiPo)",
+    "Nominal Voltage": "3.7 V",
+    "Capacity": "500 mAh",
+    "Estimated Lifespan": "To be determined by power consumption analysis, expected weeks to months depending on deep sleep current and display usage."
+  },
+  "Sensor": {
+    "Part Number": "Bosch BME280",
+    "Function": "Temperature, Humidity, Pressure sensor",
+    "Interface": "I2C",
+    "I2C Address": "0x76 (or 0x77, jumper selectable)",
+    "Pin Map": {
+      "SDA": "Connected to MCU PB7",
+      "SCL": "Connected to MCU PB6",
+      "VCC": "3.3V",
+      "GND": "GND"
+    }
+  },
+  "Display": {
+    "Type": "OLED Display Module",
+    "Size": "0.96 inch",
+    "Resolution": "128x64 pixels",
+    "Controller": "SSD1306",
+    "Interface": "I2C",
+    "I2C Address": "0x3C (or 0x3D, jumper selectable)",
+    "Pin Map": {
+      "SDA": "Connected to MCU PB7",
+      "SCL": "Connected to MCU PB6",
+      "VCC": "3.3V",
+      "GND": "GND"
+    }
+  },
+  "Power_Management": {
+    "Component": "Low-Dropout Regulator (LDO)",
+    "Output Voltage": "3.3V",
+    "Input Voltage": "3.7V (from LiPo battery)",
+    "Purpose": "Provide stable 3.3V to MCU, sensor, and display from battery. A small LDO with low quiescent current will be selected to maintain power efficiency."
+  },
+  "Other_Components": [
+    {
+      "Description": "I2C Pull-up Resistors",
+      "Value": "2 x 4.7 kOhm (for SDA and SCL lines)"
+    },
+    {
+      "Description": "Decoupling Capacitors",
+      "Value": "0.1 uF, 1 uF, 10 uF (various locations for MCU, LDO, and peripherals)"
+    },
+    {
+      "Description": "Battery Voltage Divider Resistors",
+      "Value": "e.g., 100 kOhm / 200 kOhm (for monitoring LiPo voltage via MCU ADC)"
+    }
+  ]
+}

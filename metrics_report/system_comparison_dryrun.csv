@@ -1,0 +1,3 @@
+system,source,accuracy,consistency,latency_seconds,estimated_cost_tokens,failure_rate,user_satisfaction_proxy,success,completeness,completed,security_pass,verifier_pass,llm_calls,verifier_runs,feedback_loops
+Original System,projects\Basic_Wall_Thermometer,1.0,1.0,,4450,0.0,1.0,True,1.0,True,True,True,,,
+Improved System,projects_improved\Basic_Wall_Thermometer,0.0,0.0,,0,1.0,0.0,False,0.0,False,False,False,,,

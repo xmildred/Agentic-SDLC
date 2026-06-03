@@ -1,0 +1,48 @@
+[
+  {
+    "system": "single_agent",
+    "source": "workspace\\Projects\\single_agent_output.json",
+    "success": true,
+    "failure_reason": null,
+    "completeness": 1.0,
+    "present_fields": 5,
+    "expected_fields": 5,
+    "missing_fields": [],
+    "iteration_count": 1,
+    "response_time_seconds": 26.6995,
+    "estimated_output_tokens": 2511,
+    "estimated_total_tokens": null,
+    "process_returncode": 0,
+    "stdout_tail": "Running Single-Agent Baseline...\nCalling LLM...\nSaving JSON output to workspace\\Projects\\single_agent_output.json...\nSaving readable Markdown output to workspace\\Projects\\single_agent_output.md...\nDone!\n",
+    "stderr_tail": "C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\core\\llm.py:4: FutureWarning: \n\nAll support for the `google.generativeai` package has ended. It will no longer be receiving \nupdates or bug fixes. Please switch to the `google.genai` package as soon as possible.\nSee README for more details:\n\nhttps://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md\n\n  import google.generativeai as genai\n",
+    "stdout_path": "metrics_report\\USB_Plant_Monitor_20260520_213332\\terminal\\single_agent_stdout.txt",
+    "stderr_path": "metrics_report\\USB_Plant_Monitor_20260520_213332\\terminal\\single_agent_stderr.txt"
+  },
+  {
+    "system": "multi_agent",
+    "source": "projects\\USB_Plant_Monitor",
+    "success": true,
+    "failure_reason": null,
+    "measurement_warnings": [
+      "final_decision is not saved by the current multi-agent pipeline; use --run-multi or save final_state.json to measure it directly"
+    ],
+    "completeness": 0.75,
+    "present_fields": 3,
+    "expected_fields": 4,
+    "missing_fields": [
+      "final_decision"
+    ],
+    "iteration_count": 0,
+    "response_time_seconds": 122.3234,
+    "estimated_output_tokens": 1929,
+    "estimated_total_tokens": null,
+    "security_status": null,
+    "pipeline_completed": false,
+    "pipeline_deadlock": false,
+    "process_returncode": 0,
+    "stdout_tail": "e ADC\\n    // Set ADC reference to AVCC with external capacitor at AREF pin\\n    // (See ATmega328P datasheet, REFS0 bit for AVCC with external cap at AREF)\\n    ADMUX = (1 << REFS0); \\n\\n    // Enable ADC (ADEN), Set Prescaler to 128 (ADPS2, ADPS1, ADPS0 for 16MHz/128 = 125kHz)\\n    ADCSRA = (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);\\n}\\n\\nuint16_t readADC(uint8_t channel) {\\n    // Select ADC channel (MUX bits in ADMUX register)\\n    // Clear lower 4 bits (MUX3:0), then set channel\\n    ADMUX = (ADMUX & 0xF0) | (channel & 0x0F);\\n\\n    // Start single conversion\\n    ADCSRA |= (1 << ADSC);\\n\\n    // Wait for conversion to complete\\n    while (ADCSRA & (1 << ADSC));\\n\\n    // Read ADC value (ADCL must be read first, then ADCH, or use ADCW for 16-bit access)\\n    return ADCW; // ADCW is a 16-bit register that combines ADCL and ADCH\\n}\\n\",\n    \"security_status\": \"PASS\"\n  },\n  \"iteration_count\": 0,\n  \"assigned_to\": \"system\"\n}\nFailed to get valid state from agent. Exiting.\n",
+    "stderr_tail": "C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\core\\llm.py:4: FutureWarning: \n\nAll support for the `google.generativeai` package has ended. It will no longer be receiving \nupdates or bug fixes. Please switch to the `google.genai` package as soon as possible.\nSee README for more details:\n\nhttps://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md\n\n  import google.generativeai as genai\n",
+    "stdout_path": "metrics_report\\USB_Plant_Monitor_20260520_213332\\terminal\\multi_agent_stdout.txt",
+    "stderr_path": "metrics_report\\USB_Plant_Monitor_20260520_213332\\terminal\\multi_agent_stderr.txt"
+  }
+]

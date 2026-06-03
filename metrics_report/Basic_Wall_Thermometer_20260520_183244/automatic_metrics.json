@@ -1,0 +1,36 @@
+[
+  {
+    "system": "single_agent",
+    "source": "workspace\\Projects\\single_agent_output.json",
+    "success": true,
+    "failure_reason": null,
+    "completeness": 1.0,
+    "present_fields": 5,
+    "expected_fields": 5,
+    "missing_fields": [],
+    "iteration_count": 1,
+    "response_time_seconds": null,
+    "estimated_output_tokens": 1385,
+    "estimated_total_tokens": null
+  },
+  {
+    "system": "multi_agent",
+    "source": "projects\\Basic_Wall_Thermometer",
+    "success": true,
+    "failure_reason": null,
+    "measurement_warnings": [
+      "final_decision is not saved by the current multi-agent pipeline; use --run-multi or save final_state.json to measure it directly"
+    ],
+    "completeness": 0.75,
+    "present_fields": 3,
+    "expected_fields": 4,
+    "missing_fields": [
+      "final_decision"
+    ],
+    "iteration_count": null,
+    "response_time_seconds": null,
+    "estimated_output_tokens": 2732,
+    "estimated_total_tokens": null,
+    "security_status": null
+  }
+]

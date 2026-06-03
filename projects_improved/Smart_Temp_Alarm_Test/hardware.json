@@ -1,0 +1,67 @@
+{
+  "mcu": {
+    "model": "ATmega328P (e.g., Arduino Nano compatible board)",
+    "flash_kb": 32,
+    "sram_kb": 2,
+    "clock_mhz": 16,
+    "power_v": "5V DC (via USB or VIN)",
+    "additional_notes": "Chosen for simplicity, widespread support, and sufficient I/O for the requirements. No deep sleep needed as per technical goals."
+  },
+  "battery": null,
+  "sensors": [
+    {
+      "type": "Digital Temperature Sensor",
+      "model": "DHT11",
+      "interface": "1-Wire Digital",
+      "pin_connections": {
+        "Data": "D2"
+      }
+    }
+  ],
+  "output_devices": [
+    {
+      "type": "LCD Display",
+      "model": "16x2 I2C Character LCD Module",
+      "interface": "I2C",
+      "pin_connections": {
+        "SDA": "A4",
+        "SCL": "A5"
+      }
+    },
+    {
+      "type": "Audible Alarm",
+      "model": "Active Buzzer Module",
+      "interface": "Digital",
+      "pin_connections": {
+        "Control": "D3"
+      }
+    }
+  ],
+  "input_devices": [
+    {
+      "type": "Momentary Push Button",
+      "model": "Standard Push Button",
+      "interface": "Digital",
+      "pin_connections": {
+        "Signal": "D4"
+      },
+      "additional_notes": "Configured with internal pull-up resistor on MCU."
+    }
+  ],
+  "power_management": {
+    "type": "Wall Adapter (AC/DC)",
+    "voltage_v": "5V DC",
+    "current_a": "1A (estimated minimum)",
+    "additional_notes": "No battery or deep sleep required; device will be continuously powered."
+  },
+  "overall_pin_map": {
+    "D2": "DHT11 Data Pin",
+    "D3": "Buzzer Control Pin",
+    "D4": "Alarm Reset Button Signal Pin",
+    "A4": "LCD I2C SDA (Serial Data)",
+    "A5": "LCD I2C SCL (Serial Clock)",
+    "GND": "Common Ground for all components",
+    "VCC_5V": "5V Power Supply for all components"
+  },
+  "reasoning": "Selected common, low-cost, and easy-to-interface components suitable for a wall-powered indoor temperature alarm. The ATmega328P provides sufficient processing power and GPIOs. The I2C LCD minimizes pin count, and the DHT11 is a widely supported digital sensor. All chosen components align with the 'simplicity' and 'consistency' firmware goals."
+}

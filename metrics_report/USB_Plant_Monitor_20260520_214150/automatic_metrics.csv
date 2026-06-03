@@ -1,0 +1,3 @@
+system,source,success,failure_reason,completeness,present_fields,expected_fields,missing_fields,iteration_count,response_time_seconds,estimated_output_tokens,estimated_total_tokens
+single_agent,workspace\Projects\single_agent_output.json,True,,1.0,5,5,,1,,2511,
+multi_agent,projects\USB_Plant_Monitor,True,,1.0,4,4,,1,115.1078,4856,

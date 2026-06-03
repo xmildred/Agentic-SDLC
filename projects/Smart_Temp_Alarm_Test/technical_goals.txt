@@ -1,0 +1,8 @@
+1.  **Power Source:** The device must be powered from a wall outlet (AC-DC conversion required). 
+2.  **Temperature Sensing:** Integrate a digital temperature sensor capable of accurately measuring indoor ambient temperature. 
+3.  **Measurement Frequency:** Acquire temperature readings every 30 seconds. 
+4.  **Display Output:** Incorporate a small LCD screen to continuously display the current measured temperature. 
+5.  **Alarm Condition:** Activate an audible buzzer when the measured temperature exceeds 30°C. 
+6.  **Alarm Reset:** Include one physical push-button to silence/reset the active buzzer alarm. 
+7.  **Power Management:** No battery support or deep sleep functionality is required; the device is expected to operate continuously. 
+8.  **Firmware & Hardware Consistency:** Ensure the firmware is simple, readable, and that all pin assignments used in the firmware are consistent with the hardware's pin map.

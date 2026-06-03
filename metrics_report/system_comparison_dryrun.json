@@ -1,0 +1,78 @@
+[
+  {
+    "system": "Original System",
+    "source": "projects\\Basic_Wall_Thermometer",
+    "accuracy": 1.0,
+    "consistency": 1.0,
+    "latency_seconds": null,
+    "estimated_cost_tokens": 4450,
+    "output_tokens": 4450,
+    "prompt_tokens": null,
+    "response_tokens": null,
+    "failure_rate": 0.0,
+    "user_satisfaction_proxy": 1.0,
+    "success": true,
+    "completeness": 1.0,
+    "missing_fields": [],
+    "completed": true,
+    "security_pass": true,
+    "verifier_pass": true,
+    "verifier_issues": [],
+    "feedback_loops": null,
+    "verifier_runs": null,
+    "llm_calls": null
+  },
+  {
+    "system": "Improved System",
+    "source": "projects_improved\\Basic_Wall_Thermometer",
+    "accuracy": 0.0,
+    "consistency": 0.0,
+    "latency_seconds": null,
+    "estimated_cost_tokens": 0,
+    "output_tokens": 0,
+    "prompt_tokens": null,
+    "response_tokens": null,
+    "failure_rate": 1.0,
+    "user_satisfaction_proxy": 0.0,
+    "success": false,
+    "completeness": 0.0,
+    "missing_fields": [
+      "bom_and_pinmap",
+      "final_state",
+      "source_code",
+      "technical_goals"
+    ],
+    "completed": false,
+    "security_pass": false,
+    "verifier_pass": false,
+    "verifier_issues": [
+      {
+        "type": "MISSING_TECHNICAL_GOALS",
+        "severity": "ERROR",
+        "target_agent": "requirements_strategist",
+        "message": "technical_goals is empty."
+      },
+      {
+        "type": "MISSING_BOM_PINMAP",
+        "severity": "ERROR",
+        "target_agent": "hardware_architect",
+        "message": "bom_and_pinmap is empty."
+      },
+      {
+        "type": "MISSING_SOURCE_CODE",
+        "severity": "ERROR",
+        "target_agent": "firmware_engineer",
+        "message": "source_code is empty."
+      },
+      {
+        "type": "INVALID_SECURITY_STATUS",
+        "severity": "ERROR",
+        "target_agent": "security_auditor",
+        "message": "security_status must be exactly PASS or FAIL."
+      }
+    ],
+    "feedback_loops": null,
+    "verifier_runs": null,
+    "llm_calls": null
+  }
+]

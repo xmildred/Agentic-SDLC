@@ -1,0 +1,48 @@
+{
+  "bill_of_materials": {
+    "microcontroller": {
+      "component": "Microchip ATmega328P",
+      "description": "8-bit AVR RISC-based microcontroller, 32KB Flash, 2KB SRAM. Chosen for simplicity, community support, and suitability for the task. (Assumed external 16MHz crystal and supporting capacitors, or internal oscillator if configured accordingly, and power regulation circuitry to provide stable 5V)."
+    },
+    "temperature_sensor": {
+      "component": "DHT11 Digital Temperature and Humidity Sensor",
+      "description": "Low-cost digital sensor for ambient temperature readings. Humidity data will be ignored as per requirements. Uses a single data line for communication."
+    },
+    "display": {
+      "component": "16x2 Character LCD Module with I2C PCF8574 Adapter",
+      "description": "Standard HD44780-compatible 16x2 character LCD for continuous temperature display. I2C adapter reduces MCU pin count for simplified wiring."
+    },
+    "power_supply": {
+      "component": "5V DC Wall Adapter",
+      "description": "External AC-to-DC adapter providing continuous 5V power to the system. Minimum 1A current rating recommended."
+    },
+    "miscellaneous": [
+      "10k\u03a9 Pull-up Resistor (for DHT11 Data line)",
+      "Decoupling Capacitors (e.1\u00b5F for MCU VCC)",
+      "PCB or Prototyping Board",
+      "Hook-up Wires"
+    ]
+  },
+  "pin_map": {
+    "mcu": "ATmega328P",
+    "connections": {
+      "dht11_sensor": {
+        "dht11_vcc": "5V",
+        "dht11_gnd": "GND",
+        "dht11_data": "MCU Pin PD2 (Arduino Digital Pin 2)"
+      },
+      "lcd_display_i2c": {
+        "lcd_vcc": "5V",
+        "lcd_gnd": "GND",
+        "lcd_sda": "MCU Pin PC4 (Arduino Analog Pin 4 - SDA)",
+        "lcd_scl": "MCU Pin PC5 (Arduino Analog Pin 5 - SCL)"
+      },
+      "power": {
+        "vcc_in": "5V from Wall Adapter",
+        "gnd_in": "GND from Wall Adapter",
+        "mcu_vcc": "Connected to 5V",
+        "mcu_gnd": "Connected to GND"
+      }
+    }
+  }
+}

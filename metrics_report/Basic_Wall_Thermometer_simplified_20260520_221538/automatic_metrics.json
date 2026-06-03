@@ -1,0 +1,33 @@
+[
+  {
+    "system": "single_agent",
+    "source": "workspace\\Projects\\single_agent_output.json",
+    "success": true,
+    "failure_reason": null,
+    "completeness": 1.0,
+    "present_fields": 5,
+    "expected_fields": 5,
+    "missing_fields": [],
+    "iteration_count": 1,
+    "response_time_seconds": null,
+    "estimated_output_tokens": 2447,
+    "estimated_total_tokens": null
+  },
+  {
+    "system": "multi_agent_simplified",
+    "pipeline_variant": "simplified",
+    "source": "projects\\Basic_Wall_Thermometer",
+    "success": true,
+    "failure_reason": null,
+    "measurement_warnings": [],
+    "completeness": 1.0,
+    "present_fields": 4,
+    "expected_fields": 4,
+    "missing_fields": [],
+    "iteration_count": 0,
+    "response_time_seconds": null,
+    "estimated_output_tokens": 4450,
+    "estimated_total_tokens": null,
+    "security_status": "PASS"
+  }
+]

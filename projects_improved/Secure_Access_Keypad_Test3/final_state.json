@@ -1,0 +1,144 @@
+{
+  "current_agent": "firmware_engineer",
+  "content": "Agent security_auditor failed to produce valid JSON.",
+  "shared_blackboard": {
+    "technical_goals": "1. **Input/Output Interface:**\n   *   Integrate a physical numeric keypad for user PIN entry.\n   *   Provide a digital or relay output interface to control an external door lock mechanism (e.g., strike, magnetic lock).\n2. **Local Processing Capabilities:**\n   *   The device must incorporate a processor capable of performing cryptographic hashing (specifically SHA-256) on user-entered PINs locally.\n3. **Connectivity:**\n   *   Include a Wi-Fi module for wireless network connectivity (e.g., 2.4GHz 802.11b/g/n) to communicate with a cloud database endpoint.\n4. **Data Security - On-Device:**\n   *   The device shall not store any plain-text PINs or user credentials persistently or temporarily after initial input and hashing.\n   *   All sensitive data processing (e.g., PIN hashing) must occur locally.\n5. **Communication Security:**\n   *   Implement robust secure communication protocols (e.g., TLS 1.2/1.3 with strong ciphers) for all Wi-Fi transmissions to the cloud database endpoint.\n6. **Physical Tamper Resistance:**\n   *   The device and its enclosure must be designed to be resilient against physical tampering, including but not limited to, unauthorized opening, physical attacks, and attempts to extract firmware or sensitive data.\n   *   Consider integrating tamper detection mechanisms (e.g., enclosure tamper switch, accelerometer for unauthorized movement).\n7. **Cloud Integration:**\n   *   Capability to formulate, transmit, and receive responses from a specified cloud database API endpoint for access verification, based on the securely transmitted hashed PIN.",
+    "bom_and_pinmap": {
+      "bill_of_materials": [
+        {
+          "component": "Microcontroller Unit (MCU)",
+          "model": "Espressif ESP32-WROOM-32E Module",
+          "specifications": {
+            "flash_memory": "4MB (SPI Flash)",
+            "ram_memory": "520KB (SRAM)",
+            "processor": "Dual-core Xtensa LX6",
+            "wireless_connectivity": "2.4GHz 802.11b/g/n Wi-Fi",
+            "security_features": "Secure Boot, Flash Encryption, Hardware Cryptographic Accelerators (SHA, AES, RSA, ECC)"
+          },
+          "purpose": "Main processing, Wi-Fi communication, cryptographic operations, GPIO control."
+        },
+        {
+          "component": "Battery",
+          "model": "Lithium Polymer (LiPo) Battery",
+          "specifications": {
+            "voltage": "3.7V",
+            "capacity": "2000mAh",
+            "features": "Integrated Protection Circuit Module (PCM)"
+          },
+          "purpose": "Primary power source for standalone operation."
+        },
+        {
+          "component": "Input Device",
+          "model": "4x4 Matrix Numeric Keypad",
+          "specifications": {
+            "interface": "8-wire GPIO matrix (4 rows, 4 columns)"
+          },
+          "purpose": "User PIN entry."
+        },
+        {
+          "component": "Output Device",
+          "model": "5V Single Channel Relay Module",
+          "specifications": {
+            "type": "Electromechanical Relay",
+            "control_voltage": "5V DC"
+          },
+          "purpose": "Control external door lock mechanism."
+        },
+        {
+          "component": "Sensor (Tamper Detection - Movement)",
+          "model": "MPU6050 Accelerometer/Gyroscope",
+          "specifications": {
+            "axis": "3-Axis Accelerometer, 3-Axis Gyroscope",
+            "interface": "I2C"
+          },
+          "purpose": "Detect unauthorized physical movement or attacks."
+        },
+        {
+          "component": "Sensor (Tamper Detection - Enclosure)",
+          "model": "SPST (Single-Pole Single-Throw) Tactile Switch",
+          "specifications": {
+            "type": "Momentary contact",
+            "configuration": "Normally Open (NO) or Normally Closed (NC) as appropriate"
+          },
+          "purpose": "Detect unauthorized opening of the device enclosure."
+        },
+        {
+          "component": "Power Management",
+          "model": "TP4056 (or similar LiPo charger IC) + DC-DC Converter",
+          "specifications": {
+            "input_voltage": "5V DC (e.g., USB)",
+            "output_voltage": "3.3V DC regulated"
+          },
+          "purpose": "Charge LiPo battery and provide stable 3.3V power to MCU and peripherals."
+        },
+        {
+          "component": "Passives",
+          "model": "Resistors, Capacitors, LEDs (Status Indication)",
+          "specifications": {
+            "values": "Various"
+          },
+          "purpose": "Circuit stability, current limiting, voltage division, status indication."
+        }
+      ],
+      "pin_map": {
+        "mcu": "Espressif ESP32-WROOM-32E",
+        "pin_assignments": [
+          {
+            "component": "MPU6050 Accelerometer",
+            "interface": "I2C",
+            "mcu_pins": {
+              "GPIO21": "SDA (Data Line)",
+              "GPIO22": "SCL (Clock Line)"
+            }
+          },
+          {
+            "component": "4x4 Numeric Keypad",
+            "interface": "GPIO (Matrix Scan)",
+            "mcu_pins": {
+              "GPIO16": "Keypad Row 1 (Output)",
+              "GPIO17": "Keypad Row 2 (Output)",
+              "GPIO4": "Keypad Row 3 (Output)",
+              "GPIO5": "Keypad Row 4 (Output)",
+              "GPIO18": "Keypad Column 1 (Input, with internal pull-up)",
+              "GPIO19": "Keypad Column 2 (Input, with internal pull-up)",
+              "GPIO23": "Keypad Column 3 (Input, with internal pull-up)",
+              "GPIO25": "Keypad Column 4 (Input, with internal pull-up)"
+            }
+          },
+          {
+            "component": "5V Single Channel Relay Module",
+            "interface": "GPIO (Digital Output)",
+            "mcu_pins": {
+              "GPIO26": "Relay_IN (Output, via NPN transistor driver)"
+            }
+          },
+          {
+            "component": "Enclosure Tamper Switch",
+            "interface": "GPIO (Digital Input)",
+            "mcu_pins": {
+              "GPIO34": "Tamper_SW (Input, internal pull-up, connect to GND when tampered)"
+            }
+          },
+          {
+            "component": "Power System",
+            "interface": "Power Rails",
+            "mcu_pins": {
+              "3V3": "Regulated 3.3V DC Power Input",
+              "GND": "Ground"
+            }
+          }
+        ]
+      }
+    },
+    "source_code": "#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"esp_system.h\"\n#include \"esp_spi_flash.h\"\n#include \"esp_log.h\"\n#include \"esp_wifi.h\"\n#include \"esp_event.h\"\n#include \"nvs_flash.h\"\n#include \"lwip/sockets.h\"\n#include \"lwip/dns.h\"\n#include \"lwip/netdb.h\"\n#include \"esp_tls.h\"\n#include \"esp_http_client.h\"\n#include \"mbedtls/sha256.h\"\n#include \"driver/gpio.h\"\n#include \"driver/i2c.h\"\n\n// --- Configuration ---\n#define WIFI_SSID           \"YOUR_WIFI_SSID\"\n#define WIFI_PASSWORD       \"YOUR_WIFI_PASSWORD\"\n#define CLOUD_API_ENDPOINT  \"https://your.cloud.api/verify_pin\" // Placeholder\n#define CLOUD_API_AUTH_KEY  \"YOUR_API_KEY\" // Placeholder for authorization header\n\n// Dummy Root CA Certificate (Replace with actual CA for your endpoint)\nextern const char cloud_api_root_cert_pem_start[] asm(\"_binary_cloud_api_root_cert_pem_start\");\nextern const char cloud_api_root_cert_pem_end[]   asm(\"_binary_cloud_api_root_cert_pem_end\");\n\n// Keypad Pin Map\n#define KEYPAD_ROW_PINS     {GPIO_NUM_16, GPIO_NUM_17, GPIO_NUM_4, GPIO_NUM_5}\n#define KEYPAD_COL_PINS     {GPIO_NUM_18, GPIO_NUM_19, GPIO_NUM_23, GPIO_NUM_25}\n#define NUM_ROWS            4\n#define NUM_COLS            4\nconst char keypad_keys[NUM_ROWS][NUM_COLS] = {\n    {'1', '2', '3', 'A'}, // Assuming A, B, C, D are not used for numeric PIN\n    {'4', '5', '6', 'B'},\n    {'7', '8', '9', 'C'},\n    {'*', '0', '#', 'D'}\n};\n\n// Relay Pin\n#define RELAY_GPIO          GPIO_NUM_26\n\n// MPU6050 I2C\n#define I2C_SDA_GPIO        GPIO_NUM_21\n#define I2C_SCL_GPIO        GPIO_NUM_22\n#define I2C_MASTER_FREQ_HZ  100000\n#define MPU6050_SENSOR_ADDR 0x68\n#define MPU6050_PWR_MGMT_1_REG 0x6B\n#define MPU6050_ACCEL_XOUT_H_REG 0x3B\n#define MPU6050_ACCEL_THRESHOLD 2000 // Simple threshold for tamper detection\n\n// Enclosure Tamper Switch\n#define TAMPER_SWITCH_GPIO  GPIO_NUM_34\n\n// Other constants\n#define PIN_LENGTH          4\n#define MAX_PIN_BUFFER_LEN  16 // Allow for more than PIN_LENGTH for robustness + null terminator\n#define HASH_LENGTH         32 // SHA-256 output is 32 bytes\n#define DEBOUNCE_TIME_MS    50\n#define KEYPAD_SCAN_INTERVAL_MS 20\n\nstatic const char *TAG = \"IOT_DOOR_LOCK\";\n\n// --- Global Variables ---\nstatic bool wifi_connected = false;\nstatic bool tamper_detected = false;\nstatic SemaphoreHandle_t wifi_semaphore = NULL;\n\n// --- Function Prototypes ---\nvoid wifi_event_handler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data);\nesp_err_t http_client_post_hashed_pin(const char *hashed_pin_hex);\nvoid keypad_task(void *pvParameters);\nvoid tamper_monitor_task(void *pvParameters);\nvoid mpu6050_init(void);\nbool mpu6050_read_accel(int16_t *accelX, int16_t *accelY, int16_t *accelZ);\nvoid door_lock_control(bool lock_state);\nvoid sha256_hash(const char *input, uint8_t *output_hash);\nvoid hex_encode(const uint8_t *data, size_t len, char *output_buffer);\n\n// --- Wi-Fi Event Handler ---\nvoid wifi_event_handler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data) {\n    if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START) {\n        esp_wifi_connect();\n    } else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED) {\n        ESP_LOGI(TAG, \"Wi-Fi disconnected. Retrying...\");\n        esp_wifi_connect();\n        wifi_connected = false;\n        xSemaphoreTake(wifi_semaphore, 0); // Clear semaphore if disconnected\n    } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {\n        ip_event_got_ip_t* event = (ip_event_got_ip_t*) event_data;\n        ESP_LOGI(TAG, \"Got IP address: \" IPSTR, IP2STR(&event->ip_info.ip));\n        wifi_connected = true;\n        xSemaphoreGive(wifi_semaphore); // Signal that Wi-Fi is connected\n    }\n}\n\n// --- SHA-256 Hashing ---\nvoid sha256_hash(const char *input, uint8_t *output_hash) {\n    mbedtls_sha256_context ctx;\n    mbedtls_sha256_init(&ctx);\n    mbedtls_sha256_starts_ret(&ctx, 0); // 0 for SHA256, 1 for SHA224\n    mbedtls_sha256_update_ret(&ctx, (const unsigned char *)input, strlen(input));\n    mbedtls_sha256_finish_ret(&ctx, output_hash);\n    mbedtls_sha256_free(&ctx);\n}\n\n// --- Hex Encode ---\nvoid hex_encode(const uint8_t *data, size_t len, char *output_buffer) {\n    for (size_t i = 0; i < len; i++) {\n        sprintf(&output_buffer[i * 2], \"%02x\", data[i]);\n    }\n    output_buffer[len * 2] = '\\0';\n}\n\n// --- HTTP Client for Cloud API ---\nesp_err_t _http_event_handler(esp_http_client_event_t *evt) {\n    switch(evt->event_id) {\n        case HTTP_EVENT_ERROR:\n            ESP_LOGD(TAG, \"HTTP_EVENT_ERROR\");\n            break;\n        case HTTP_EVENT_ON_CONNECTED:\n            ESP_LOGD(TAG, \"HTTP_EVENT_ON_CONNECTED\");\n            break;\n        case HTTP_EVENT_HEADER_SENT:\n            ESP_LOGD(TAG, \"HTTP_EVENT_HEADER_SENT\");\n            break;\n        case HTTP_EVENT_ON_HEADER:\n            ESP_LOGD(TAG, \"HTTP_EVENT_ON_HEADER, key=%s, value=%s\", evt->header_key, evt->header_value);\n            break;\n        case HTTP_EVENT_ON_DATA:\n            ESP_LOGD(TAG, \"HTTP_EVENT_ON_DATA, len=%d\", evt->data_len);\n            // If response is small, store it. For large responses, stream or process as needed.\n            // For this example, we assume response is just a status.\n            break;\n        case HTTP_EVENT_ON_FINISH:\n            ESP_LOGD(TAG, \"HTTP_EVENT_ON_FINISH\");\n            break;\n        case HTTP_EVENT_DISCONNECTED:\n            ESP_LOGD(TAG, \"HTTP_EVENT_DISCONNECTED\");\n            break;\n        case HTTP_EVENT_REDIRECT:\n            ESP_LOGD(TAG, \"HTTP_EVENT_REDIRECT\");\n            break;\n    }\n    return ESP_OK;\n}\n\nesp_err_t http_client_post_hashed_pin(const char *hashed_pin_hex) {\n    if (!wifi_connected) {\n        ESP_LOGW(TAG, \"Wi-Fi not connected. Cannot send data to cloud.\");\n        return ESP_FAIL;\n    }\n\n    ESP_LOGI(TAG, \"Attempting to POST hashed PIN to cloud endpoint.\");\n\n    esp_http_client_config_t config = {\n        .url = CLOUD_API_ENDPOINT,\n        .event_handler = _http_event_handler,\n        .method = HTTP_METHOD_POST,\n        .cert_pem = cloud_api_root_cert_pem_start, // Root CA for TLS\n        .timeout_ms = 5000,\n    };\n\n    esp_http_client_handle_t client = esp_http_client_init(&config);\n    if (client == NULL) {\n        ESP_LOGE(TAG, \"Failed to initialize HTTP client\");\n        return ESP_FAIL;\n    }\n\n    char post_data[256];\n    snprintf(post_data, sizeof(post_data), \"{\\\"hashedPin\\\":\\\"%s\\\"}\", hashed_pin_hex);\n\n    esp_http_client_set_header(client, \"Content-Type\", \"application/json\");\n    esp_http_client_set_header(client, \"Authorization\", CLOUD_API_AUTH_KEY); // Example for API key\n    esp_http_client_set_post_field(client, post_data, strlen(post_data));\n\n    esp_err_t err = esp_http_client_perform(client);\n    if (err == ESP_OK) {\n        int status_code = esp_http_client_get_status_code(client);\n        ESP_LOGI(TAG, \"HTTP POST Status = %d, content_length = %lld\",\n                 status_code, esp_http_client_get_content_length(client));\n        char response_buffer[128];\n        int read_len = esp_http_client_read_response(client, response_buffer, sizeof(response_buffer) - 1);\n        if (read_len > 0) {\n            response_buffer[read_len] = '\\0';\n            ESP_LOGI(TAG, \"Cloud Response: %s\", response_buffer);\n            // Parse response: e.g., check for \"accessGranted\": true\n            if (strstr(response_buffer, \"\\\"accessGranted\\\":true\")) {\n                ESP_LOGI(TAG, \"Access granted by cloud!\");\n                door_lock_control(true); // Unlock door\n                vTaskDelay(pdMS_TO_TICKS(5000)); // Keep unlocked for 5 seconds\n                door_lock_control(false); // Lock door\n                return ESP_OK;\n            } else {\n                ESP_LOGW(TAG, \"Access denied by cloud or invalid response.\");\n                door_lock_control(false); // Ensure locked\n            }\n        }\n    } else {\n        ESP_LOGE(TAG, \"HTTP POST request failed: %s\", esp_err_to_name(err));\n    }\n\n    esp_http_client_cleanup(client);\n    return ESP_FAIL;\n}\n\n// --- Keypad Driver ---\nstatic gpio_num_t row_pins[] = KEYPAD_ROW_PINS;\nstatic gpio_num_t col_pins[] = KEYPAD_COL_PINS;\n\nchar read_keypad_key() {\n    for (int r = 0; r < NUM_ROWS; r++) {\n        // Set current row low, others high\n        for (int i = 0; i < NUM_ROWS; i++) {\n            gpio_set_level(row_pins[i], (i == r) ? 0 : 1);\n        }\n        vTaskDelay(pdMS_TO_TICKS(1)); // Allow voltage to settle\n\n        for (int c = 0; c < NUM_COLS; c++) {\n            if (gpio_get_level(col_pins[c]) == 0) { // Column is pulled low\n                return keypad_keys[r][c];\n            }\n        }\n    }\n    return '\\0'; // No key pressed\n}\n\nvoid keypad_task(void *pvParameters) {\n    char pin_buffer[MAX_PIN_BUFFER_LEN];\n    int pin_idx = 0;\n    char last_key = '\\0';\n    TickType_t last_key_press_time = xTaskGetTickCount();\n\n    // Configure row pins as output\n    gpio_config_t io_conf_rows = {\n        .pin_bit_mask = 0, // Will set later\n        .mode = GPIO_MODE_OUTPUT,\n        .pull_up_en = GPIO_PULLUP_DISABLE,\n        .pull_down_en = GPIO_PULLDOWN_DISABLE,\n        .intr_type = GPIO_INTR_DISABLE,\n    };\n    for (int i = 0; i < NUM_ROWS; i++) {\n        io_conf_rows.pin_bit_mask |= (1ULL << row_pins[i]);\n    }\n    gpio_config(&io_conf_rows);\n\n    // Configure column pins as input with pull-up\n    gpio_config_t io_conf_cols = {\n        .pin_bit_mask = 0, // Will set later\n        .mode = GPIO_MODE_INPUT,\n        .pull_up_en = GPIO_PULLUP_ENABLE, // Internal pull-up as per BOM\n        .pull_down_en = GPIO_PULLDOWN_DISABLE,\n        .intr_type = GPIO_INTR_DISABLE,\n    };\n    for (int i = 0; i < NUM_COLS; i++) {\n        io_conf_cols.pin_bit_mask |= (1ULL << col_pins[i]);\n    }\n    gpio_config(&io_conf_cols);\n\n    // Initial state for rows (all high initially)\n    for (int i = 0; i < NUM_ROWS; i++) {\n        gpio_set_level(row_pins[i], 1);\n    }\n\n    ESP_LOGI(TAG, \"Keypad task started.\");\n    while (1) {\n        char key = read_keypad_key();\n        if (key != '\\0') {\n            // Debounce\n            if (key == last_key && (xTaskGetTickCount() - last_key_press_time) < pdMS_TO_TICKS(DEBOUNCE_TIME_MS)) {\n                // Still same key, within debounce window, ignore\n            } else if (key != last_key || (xTaskGetTickCount() - last_key_press_time) >= pdMS_TO_TICKS(DEBOUNCE_TIME_MS)) {\n                // New key pressed, or same key after debounce time\n                last_key = key;\n                last_key_press_time = xTaskGetTickCount();\n\n                if (key >= '0' && key <= '9' && pin_idx < PIN_LENGTH) {\n                    pin_buffer[pin_idx++] = key;\n                    ESP_LOGI(TAG, \"PIN entry: %c (current length: %d)\", key, pin_idx);\n                } else if (key == '#' && pin_idx == PIN_LENGTH) {\n                    pin_buffer[pin_idx] = '\\0'; // Null terminate the PIN\n                    ESP_LOGI(TAG, \"PIN entered: %s\", pin_buffer);\n\n                    uint8_t hashed_pin_bytes[HASH_LENGTH];\n                    char hashed_pin_hex[HASH_LENGTH * 2 + 1];\n\n                    sha256_hash(pin_buffer, hashed_pin_bytes);\n                    hex_encode(hashed_pin_bytes, HASH_LENGTH, hashed_pin_hex);\n                    ESP_LOGI(TAG, \"Hashed PIN (SHA-256): %s\", hashed_pin_hex);\n\n                    // Clear PIN buffer immediately after hashing for security\n                    memset(pin_buffer, 0, sizeof(pin_buffer));\n                    pin_idx = 0; // Reset PIN index\n\n                    // Wait for Wi-Fi to be connected before sending\n                    if (xSemaphoreTake(wifi_semaphore, portMAX_DELAY) == pdTRUE) {\n                        http_client_post_hashed_pin(hashed_pin_hex);\n                        xSemaphoreGive(wifi_semaphore); // Release semaphore after use\n                    } else {\n                        ESP_LOGE(TAG, \"Failed to get Wi-Fi semaphore. Cloud communication skipped.\");\n                    }\n                } else if (key == '*' || pin_idx >= PIN_LENGTH) { // Allow '*' to clear, or reset if PIN is too long\n                    ESP_LOGW(TAG, \"PIN entry reset. Invalid key or length. Current PIN: %.*s\", pin_idx, pin_buffer);\n                    memset(pin_buffer, 0, sizeof(pin_buffer));\n                    pin_idx = 0;\n                }\n            }\n        } else {\n            // No key pressed, reset last_key to allow detecting new presses immediately\n            last_key = '\\0';\n        }\n        vTaskDelay(pdMS_TO_TICKS(KEYPAD_SCAN_INTERVAL_MS));\n    }\n}\n\n// --- Relay Control ---\nvoid door_lock_control(bool unlock) {\n    gpio_set_level(RELAY_GPIO, unlock ? 1 : 0); // Assuming HIGH unlocks, LOW locks. Adjust as per relay module wiring.\n    ESP_LOGI(TAG, \"Door lock: %s\", unlock ? \"UNLOCKED\" : \"LOCKED\");\n}\n\n// --- MPU6050 Driver ---\nvoid mpu6050_init(void) {\n    i2c_config_t conf = {\n        .mode = I2C_MODE_MASTER,\n        .sda_io_num = I2C_SDA_GPIO,\n        .scl_io_num = I2C_SCL_GPIO,\n        .sda_pullup_en = GPIO_PULLUP_ENABLE,\n        .scl_pullup_en = GPIO_PULLUP_ENABLE,\n        .master.clk_speed = I2C_MASTER_FREQ_HZ,\n    };\n    i2c_param_config(I2C_NUM_0, &conf);\n    i2c_driver_install(I2C_NUM_0, conf.mode, 0, 0, 0);\n\n    // Wake up MPU6050 (PWR_MGMT_1 register)\n    uint8_t write_buf[] = {MPU6050_PWR_MGMT_1_REG, 0x00}; // Clear sleep bit\n    esp_err_t ret = i2c_master_write_to_device(I2C_NUM_0, MPU6050_SENSOR_ADDR, write_buf, sizeof(write_buf), pdMS_TO_TICKS(1000));\n    if (ret == ESP_OK) {\n        ESP_LOGI(TAG, \"MPU6050 initialized successfully.\");\n    } else {\n        ESP_LOGE(TAG, \"Failed to initialize MPU6050: %s\", esp_err_to_name(ret));\n    }\n}\n\nbool mpu6050_read_accel(int16_t *accelX, int16_t *accelY, int16_t *accelZ) {\n    uint8_t data[6];\n    esp_err_t ret = i2c_master_write_read_device(I2C_NUM_0, MPU6050_SENSOR_ADDR,\n                                                  (uint8_t[]){MPU6050_ACCEL_XOUT_H_REG}, 1,\n                                                  data, 6, pdMS_TO_TICKS(1000));\n    if (ret == ESP_OK) {\n        *accelX = (int16_t)(data[0] << 8 | data[1]);\n        *accelY = (int16_t)(data[2] << 8 | data[3]);\n        *accelZ = (int16_t)(data[4] << 8 | data[5]);\n        return true;\n    } else {\n        ESP_LOGE(TAG, \"Failed to read MPU6050 accel data: %s\", esp_err_to_name(ret));\n        return false;\n    }\n}\n\n// --- Tamper Monitor Task ---\nstatic void IRAM_ATTR tamper_switch_isr_handler(void* arg) {\n    // Only detect rising edge if we want to trigger on switch being released after pressing\n    // Or falling edge if we want to trigger immediately on press\n    // Given 'internal pull-up, connect to GND when tampered', a falling edge means tamper.\n    // If it's Normally Open and closes on tamper, it pulls low.\n    // If Normally Closed and opens on tamper, it goes high (pull-up).\n    // Let's assume 'connect to GND when tampered' means it goes LOW when tampered.\n    BaseType_t xHigherPriorityTaskWoken = pdFALSE;\n    tamper_detected = true; // Set flag immediately, task will handle logic\n    vTaskNotifyGiveFromISR(xTaskGetHandle(\"TamperMonitor\"), &xHigherPriorityTaskWoken);\n    if (xHigherPriorityTaskWoken == pdTRUE) {\n        portYIELD_FROM_ISR();\n    }\n}\n\nvoid tamper_monitor_task(void *pvParameters) {\n    // Enclosure Tamper Switch setup\n    gpio_config_t io_conf_tamper = {\n        .pin_bit_mask = (1ULL << TAMPER_SWITCH_GPIO),\n        .mode = GPIO_MODE_INPUT,\n        .pull_up_en = GPIO_PULLUP_ENABLE, // Internal pull-up as per BOM\n        .pull_down_en = GPIO_PULLDOWN_DISABLE,\n        .intr_type = GPIO_INTR_NEGEDGE, // Trigger on falling edge (pulled to GND)\n    };\n    gpio_config(&io_conf_tamper);\n    gpio_install_isr_service(0);\n    gpio_isr_handler_add(TAMPER_SWITCH_GPIO, tamper_switch_isr_handler, NULL);\n    ESP_LOGI(TAG, \"Enclosure tamper switch configured on GPIO%d.\", TAMPER_SWITCH_GPIO);\n\n    // MPU6050 setup\n    mpu6050_init();\n    ESP_LOGI(TAG, \"MPU6050 initialized for movement detection.\");\n\n    int16_t accelX, accelY, accelZ;\n    while (1) {\n        // Check enclosure tamper switch via ISR flag\n        if (tamper_detected) {\n            ESP_LOGE(TAG, \"!!! ENCLOSURE TAMPER DETECTED on GPIO%d !!!\", TAMPER_SWITCH_GPIO);\n            // Implement security measures: disable lock, send alert to cloud, flash LED, etc.\n            door_lock_control(false); // Ensure lock is engaged\n            // For now, just reset flag and wait for next detection\n            tamper_detected = false; // Reset after processing. A more robust system might keep it true and require reset via cloud.\n            ulTaskNotifyTake(pdTRUE, portMAX_DELAY); // Wait for next ISR notification\n        }\n\n        // Check MPU6050 for movement\n        if (mpu6050_read_accel(&accelX, &accelY, &accelZ)) {\n            // Simple absolute sum of acceleration for motion detection\n            int32_t total_accel = abs(accelX) + abs(accelY) + abs(accelZ);\n            if (total_accel > MPU6050_ACCEL_THRESHOLD) {\n                ESP_LOGW(TAG, \"MPU6050 movement detected! Accel: X=%d, Y=%d, Z=%d\", accelX, accelY, accelZ);\n                // Trigger tamper action, e.g., send alert, disable lock\n                door_lock_control(false); // Ensure lock is engaged\n            }\n        }\n        vTaskDelay(pdMS_TO_TICKS(1000)); // Check MPU6050 every second\n    }\n}\n\n// --- Main Application ---\nvoid app_main(void) {\n    // Initialize NVS (Non-Volatile Storage) for Wi-Fi credentials\n    esp_err_t ret = nvs_flash_init();\n    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {\n        ESP_ERROR_CHECK(nvs_flash_erase());\n        ret = nvs_flash_init();\n    }\n    ESP_ERROR_CHECK(ret);\n\n    // Create Wi-Fi semaphore\n    wifi_semaphore = xSemaphoreCreateBinary();\n    if (wifi_semaphore == NULL) {\n        ESP_LOGE(TAG, \"Failed to create Wi-Fi semaphore\");\n        return;\n    }\n\n    // Initialize TCP/IP stack\n    ESP_ERROR_CHECK(esp_netif_init());\n    ESP_ERROR_CHECK(esp_event_loop_create_default());\n    esp_netif_create_default_wifi_sta();\n\n    // Register Wi-Fi event handler\n    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_event_handler, NULL));\n    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &wifi_event_handler, NULL));\n\n    // Wi-Fi Configuration\n    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();\n    ESP_ERROR_CHECK(esp_wifi_init(&cfg));\n    wifi_config_t wifi_config = {\n        .sta = {\n            .ssid = WIFI_SSID,\n            .password = WIFI_PASSWORD,\n            .threshold.authmode = WIFI_AUTH_WPA2_PSK,\n            .sae_pwe_h2e = WPA3_SAE_PWE_BOTH,\n        },\n    };\n    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));\n    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));\n    ESP_ERROR_CHECK(esp_wifi_start());\n\n    ESP_LOGI(TAG, \"Wi-Fi initialization complete. Connecting...\");\n\n    // Configure Relay GPIO\n    gpio_reset_pin(RELAY_GPIO);\n    gpio_set_direction(RELAY_GPIO, GPIO_MODE_OUTPUT);\n    door_lock_control(false); // Ensure door is locked initially\n\n    // Create FreeRTOS tasks\n    xTaskCreate(keypad_task, \"KeypadTask\", 4096, NULL, 5, NULL);\n    xTaskCreate(tamper_monitor_task, \"TamperMonitor\", 4096, NULL, 6, NULL); // Higher priority for tamper detection\n}\n",
+    "security_status": "PENDING"
+  },
+  "iteration_count": 0,
+  "assigned_to": "user",
+  "verification_feedback": {
+    "verification_status": "PASS",
+    "stage": "after_firmware",
+    "target_agent": null,
+    "issues": []
+  }
+}

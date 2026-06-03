@@ -1,0 +1,63 @@
+{
+  "mcu": {
+    "name": "ESP32-WROOM-32 DevKitC",
+    "power_input": "5V DC via USB-C/Micro-USB port (onboard 5V-to-3.3V LDO regulator)",
+    "flash_memory": "4 MB",
+    "sram": "520 KB",
+    "notes": "Includes integrated Wi-Fi/Bluetooth, sufficient GPIOs, and hardware I2C. Programming via USB."
+  },
+  "sensors": [
+    {
+      "name": "DS18B20 Digital Temperature Sensor",
+      "type": "Digital Temperature",
+      "quantity": 1,
+      "pin_map": {
+        "DATA": "GPIO27",
+        "VCC": "3.3V (from ESP32)",
+        "GND": "GND (from ESP32)",
+        "notes": "Requires external 4.7k\u03a9 pull-up resistor between DATA and VCC."
+      }
+    }
+  ],
+  "output_devices": [
+    {
+      "name": "16x2 Character LCD with I2C Backpack (e.g., PCF8574-based)",
+      "type": "Display",
+      "quantity": 1,
+      "pin_map": {
+        "SDA": "GPIO21 (ESP32 I2C SDA)",
+        "SCL": "GPIO22 (ESP32 I2C SCL)",
+        "VCC": "5V (from ESP32's 5V rail or USB power supply)",
+        "GND": "GND (from ESP32)"
+      }
+    }
+  ],
+  "input_devices": [
+    {
+      "name": "Momentary Push Button",
+      "type": "User Input (Alarm Reset)",
+      "quantity": 1,
+      "pin_map": {
+        "SIGNAL": "GPIO32",
+        "GND": "GND (from ESP32)",
+        "notes": "Connect button between SIGNAL and GND. Firmware to enable internal pull-up resistor on GPIO32."
+      }
+    }
+  ],
+  "power_components": [
+    {
+      "name": "USB 5V Wall Adapter",
+      "type": "AC-DC Power Supply",
+      "quantity": 1,
+      "notes": "Standard USB power adapter (e.g., 1A or greater) to power the ESP32 DevKitC via its USB port."
+    }
+  ],
+  "other_components": [
+    {
+      "name": "4.7k\u03a9 Resistor",
+      "type": "Pull-up Resistor",
+      "quantity": 1,
+      "notes": "Required for the DS18B20 DATA line."
+    }
+  ]
+}

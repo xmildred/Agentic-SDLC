@@ -1,0 +1,9 @@
+The device shall:
+1.  Interface with a magnetic door sensor to detect its open/closed state.
+2.  Interface with and control a buzzer.
+3.  Continuously monitor the state of the magnetic door sensor.
+4.  Detect a transition from a 'door closed' state to a 'door open' state.
+5.  Upon detecting a 'door open' state, activate the buzzer.
+6.  Maintain the buzzer in an active state for exactly 5 seconds.
+7.  Deactivate the buzzer after 5 seconds.
+8.  Be capable of repeating this sequence for subsequent door open events.

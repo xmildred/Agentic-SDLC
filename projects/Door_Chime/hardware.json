@@ -1,0 +1,47 @@
+{
+  "MCU": {
+    "Part Number": "STM32L011F4P6",
+    "Description": "Ultra-low-power ARM Cortex-M0+ MCU, 16KB Flash, 2KB RAM",
+    "Quantity": 1,
+    "Voltage": "1.65V - 3.6V",
+    "Memory": {
+      "Flash": "16 KB",
+      "RAM": "2 KB"
+    },
+    "Pins Used": {
+      "PA0": "Magnetic Door Sensor Input (Internal Pull-up enabled)",
+      "PA1": "Active Buzzer Output (Push-Pull)"
+    }
+  },
+  "Battery": {
+    "Part Number": "CR2032",
+    "Description": "3V Lithium Coin Cell Battery",
+    "Quantity": 1,
+    "Voltage": "3.0 V",
+    "Capacity": "220 mAh"
+  },
+  "Sensor": {
+    "Type": "Magnetic Door Sensor",
+    "Description": "Normally Open (NO) Reed Switch type, for door open/closed detection",
+    "Quantity": 1,
+    "Connection": "One terminal to MCU PA0, other terminal to GND"
+  },
+  "Actuator": {
+    "Type": "Active Piezo Buzzer",
+    "Description": "3V compatible active buzzer",
+    "Quantity": 1,
+    "Voltage": "3V",
+    "Current_Typical": "15 mA",
+    "Connection": "One terminal to MCU PA1, other terminal to GND"
+  },
+  "Passives": [
+    {
+      "Type": "Capacitor",
+      "Part Number": "100nF (0.1uF)",
+      "Description": "MCU Decoupling Capacitor",
+      "Quantity": 1,
+      "Voltage_Rating": "6.3V or higher",
+      "Connection": "Between VDD and VSS near MCU"
+    }
+  ]
+}
