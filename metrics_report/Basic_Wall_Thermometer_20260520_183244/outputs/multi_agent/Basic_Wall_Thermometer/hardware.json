@@ -1,0 +1,165 @@
+{
+  "bom": [
+    {
+      "component": "Microcontroller Unit (MCU)",
+      "part_number": "ESP32 DevKitC (e.g., ESP32-WROOM-32 module based board)",
+      "description": "Dual-core, Wi-Fi & Bluetooth, 520KB SRAM, 4MB Flash. Chosen for strong library support, ample GPIOs, and ease of software development within Arduino ecosystem.",
+      "quantity": 1
+    },
+    {
+      "component": "Digital Temperature Sensor",
+      "part_number": "DS18B20",
+      "description": "1-Wire digital temperature sensor, \u00b10.5\u00b0C accuracy from -10\u00b0C to +85\u00b0C. TO-92 package, suitable for indoor ambient temperature measurement.",
+      "quantity": 1
+    },
+    {
+      "component": "LCD Display",
+      "part_number": "16x2 Character LCD with I2C PCF8574 Backpack",
+      "description": "Standard 16 columns, 2 rows alphanumeric LCD with an integrated I2C interface, simplifying wiring to 2 data lines (SDA, SCL).",
+      "quantity": 1
+    },
+    {
+      "component": "Resistor",
+      "part_number": "4.7k Ohm",
+      "description": "Pull-up resistor required for the DS18B20 data line to ensure reliable 1-Wire communication.",
+      "quantity": 1
+    },
+    {
+      "component": "AC-DC Power Module",
+      "part_number": "Mean Well IRM-05-5",
+      "description": "Compact (45x24x15mm), fully encapsulated, PCB-mountable AC-DC module. Input: 85-305VAC; Output: 5VDC, 1A (5W). Certified to UL/cUL/TUV/CE standards, offering significantly improved insulation, isolation, and safety over the HLK-PM01. Designed for reliable and safe operation within an appropriate enclosure, addressing mains voltage safety vulnerabilities.",
+      "quantity": 1
+    },
+    {
+      "component": "AC Mains Fuse",
+      "part_number": "5x20mm Glass Fuse, Fast-Blow, 250V, 500mA",
+      "description": "Essential safety component for AC Live input protection, preventing overcurrents. Rated to protect downstream components and enhance overall system safety.",
+      "quantity": 1
+    },
+    {
+      "component": "Panel Mount Fuse Holder",
+      "part_number": "5x20mm Panel Mount Fuse Holder",
+      "description": "Enclosed, finger-safe fuse holder for the AC mains fuse, designed for secure mounting within an enclosure to ensure easy and safe fuse replacement while maintaining electrical isolation.",
+      "quantity": 1
+    },
+    {
+      "component": "AC Mains Input Terminal Block",
+      "part_number": "2-position PCB Mount Screw Terminal Block, 5.08mm pitch",
+      "description": "Robust screw terminal block for secure and insulated connection of incoming AC Live and Neutral wires to the fuse holder and AC-DC power module. Requires proper strain relief and mounting within a certified enclosure.",
+      "quantity": 1
+    },
+    {
+      "component": "Wiring/Connectors",
+      "part_number": "Assorted Jumper Wires / Insulated Mains-Rated Wiring",
+      "description": "For low-voltage component interconnections (jumper wires) and high-voltage AC mains wiring (properly insulated, rated for mains voltage and current, with strain relief for incoming cable). Critical for physical safety.",
+      "quantity": 1
+    }
+  ],
+  "pin_map": {
+    "MCU_Board": "ESP32 DevKitC",
+    "power_supply_module": "Mean Well IRM-05-5",
+    "connections": [
+      {
+        "device": "AC Mains Input Pathway",
+        "pins": [
+          {
+            "mains_input": "External AC Live Cable",
+            "dest_component": "AC Mains Input Terminal Block",
+            "dest_pin": "Live Terminal",
+            "notes": "Secure connection for incoming AC Live wire. Requires strain relief at enclosure entry point."
+          },
+          {
+            "source_component": "AC Mains Input Terminal Block",
+            "source_pin": "Live Terminal",
+            "dest_component": "Panel Mount Fuse Holder",
+            "dest_pin": "Input",
+            "notes": "Connects live input to the fuse holder for overcurrent protection."
+          },
+          {
+            "source_component": "Panel Mount Fuse Holder",
+            "source_pin": "Output",
+            "dest_component": "Mean Well IRM-05-5 AC-DC Module",
+            "dest_pin": "AC/L",
+            "notes": "Fused AC Live connection to the power module."
+          },
+          {
+            "mains_input": "External AC Neutral Cable",
+            "dest_component": "AC Mains Input Terminal Block",
+            "dest_pin": "Neutral Terminal",
+            "notes": "Secure connection for incoming AC Neutral wire. Requires strain relief at enclosure entry point."
+          },
+          {
+            "source_component": "AC Mains Input Terminal Block",
+            "source_pin": "Neutral Terminal",
+            "dest_component": "Mean Well IRM-05-5 AC-DC Module",
+            "dest_pin": "AC/N",
+            "notes": "AC Neutral connection to the power module. All AC mains connections must use appropriately rated, insulated wiring and be housed within a certified, non-conductive enclosure."
+          }
+        ]
+      },
+      {
+        "device": "Mean Well IRM-05-5 AC-DC Module",
+        "pins": [
+          {
+            "module_pin": "+Vo",
+            "dest_component": "ESP32 DevKitC",
+            "dest_pin": "5V (VIN)",
+            "notes": "Provides 5V DC regulated power to the MCU board."
+          },
+          {
+            "module_pin": "+Vo",
+            "dest_component": "16x2 I2C LCD",
+            "dest_pin": "VCC",
+            "notes": "Provides 5V DC power to the LCD display."
+          },
+          {
+            "module_pin": "-Vo",
+            "dest_component": "ESP32 DevKitC",
+            "dest_pin": "GND",
+            "notes": "Common ground connection for MCU board."
+          },
+          {
+            "module_pin": "-Vo",
+            "dest_component": "16x2 I2C LCD",
+            "dest_pin": "GND",
+            "notes": "Common ground connection for LCD display."
+          }
+        ]
+      },
+      {
+        "device": "DS18B20 Digital Temperature Sensor",
+        "pins": [
+          {
+            "mcu_pin": "3.3V",
+            "device_pin": "VCC",
+            "notes": "Powered from ESP32's on-board 3.3V regulator"
+          },
+          {
+            "mcu_pin": "GND",
+            "device_pin": "GND"
+          },
+          {
+            "mcu_pin": "GPIO19",
+            "device_pin": "DATA",
+            "notes": "Digital I/O pin for 1-Wire communication. Requires external 4.7k\u03a9 pull-up resistor to 3.3V."
+          }
+        ]
+      },
+      {
+        "device": "16x2 I2C LCD",
+        "pins": [
+          {
+            "mcu_pin": "GPIO21",
+            "device_pin": "SDA",
+            "notes": "I2C Data Line"
+          },
+          {
+            "mcu_pin": "GPIO22",
+            "device_pin": "SCL",
+            "notes": "I2C Clock Line"
+          }
+        ]
+      }
+    ]
+  }
+}

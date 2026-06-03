@@ -1,0 +1,2 @@
+project_name: Smart_Temp_Alarm_Test
+customer_wish: A wall-powered indoor temperature alarm device. It should read room temperature every 30 seconds using a digital temperature sensor, show the current temperature on a small LCD screen, and activate a buzzer if the temperature goes above 30°C. Include one physical reset button to silence the buzzer. No battery or deep sleep is required. Keep the firmware simple and readable, but make sure the pin map and firmware use the same pins.

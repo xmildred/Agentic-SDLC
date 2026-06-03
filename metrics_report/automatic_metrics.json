@@ -1,0 +1,41 @@
+[
+  {
+    "system": "single_agent",
+    "source": "workspace\\Projects\\single_agent_output.json",
+    "success": true,
+    "failure_reason": null,
+    "completeness": 1.0,
+    "present_fields": 5,
+    "expected_fields": 5,
+    "missing_fields": [],
+    "iteration_count": 1,
+    "response_time_seconds": null,
+    "estimated_output_tokens": 1385,
+    "estimated_total_tokens": null
+  },
+  {
+    "system": "multi_agent",
+    "source": "projects\\Basic_Wall_Thermometer",
+    "success": true,
+    "failure_reason": null,
+    "measurement_warnings": [
+      "final_decision is not saved by the current multi-agent pipeline; use --run-multi or save final_state.json to measure it directly"
+    ],
+    "completeness": 0.75,
+    "present_fields": 3,
+    "expected_fields": 4,
+    "missing_fields": [
+      "final_decision"
+    ],
+    "iteration_count": 1,
+    "response_time_seconds": 240.6693,
+    "estimated_output_tokens": 2732,
+    "estimated_total_tokens": null,
+    "security_status": null,
+    "pipeline_completed": false,
+    "pipeline_deadlock": false,
+    "process_returncode": 0,
+    "stdout_tail": "NE\\\");\\n\\n    // Read temperature from the first sensor found (index 0)\\n    float temperatureC = sensors.getTempCByIndex(0);\\n\\n    // Check if the reading was successful\\n    if (temperatureC != DEVICE_DISCONNECTED_C) {\\n      Serial.print(\\\"Temperature: \\\");\\n      Serial.print(temperatureC);\\n      Serial.println(\\\" \\\\xC2\\\\xB0C\\\"); // Degree symbol\\n\\n      // --- Display on LCD ---\\n      lcd.clear();\\n      lcd.setCursor(0, 0);\\n      lcd.print(\\\"Room Temp:\\\");\\n      lcd.setCursor(0, 1);\\n      lcd.print(temperatureC, 1); // Display temperature with 1 decimal place\\n      lcd.print(\\\" C\\\");\\n\\n    } else {\\n      Serial.println(\\\"Error: Could not read temperature data!\\\");\\n      lcd.clear();\\n      lcd.setCursor(0, 0);\\n      lcd.print(\\\"Temp Sensor Err!\\\");\\n    }\\n  }\\n  // No delay here, allows the loop to run freely and check the timer.\\n}\",\n    \"security_status\": \"PASS\"\n  },\n  \"iteration_count\": 1,\n  \"assigned_to\": \"system\"\n}\nFailed to get valid state from agent. Exiting.\n",
+    "stderr_tail": "C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\core\\llm.py:4: FutureWarning: \n\nAll support for the `google.generativeai` package has ended. It will no longer be receiving \nupdates or bug fixes. Please switch to the `google.genai` package as soon as possible.\nSee README for more details:\n\nhttps://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md\n\n  import google.generativeai as genai\n"
+  }
+]

@@ -1,0 +1,10 @@
+1.  **Power Supply:** The device shall be powered continuously by a standard 5V DC USB wall charger.
+2.  **Sensor Input:** The device shall incorporate a basic analog soil moisture sensor.
+3.  **Sampling Frequency:** The soil moisture sensor shall be read approximately every 5-10 seconds.
+4.  **LED Indication (Low Moisture):** A Red LED shall be illuminated when the soil moisture level drops below a predefined threshold.
+5.  **LED Indication (Sufficient Moisture):** A Green LED shall be illuminated when the soil moisture level is at or above the predefined threshold.
+6.  **Control Logic:** The device shall implement simple conditional logic to control the LEDs based on the soil moisture sensor readings.
+7.  **Connectivity:** The device shall operate autonomously without any network connectivity (e.g., Wi-Fi, Bluetooth).
+8.  **Power Management:** The device shall not require battery power or advanced power-saving modes (e.g., deep sleep).
+9.  **Simplicity Constraint:** Prioritize the selection of minimal, low-cost components and straightforward software implementation.
+10. **Operating Environment:** Designed for indoor use.

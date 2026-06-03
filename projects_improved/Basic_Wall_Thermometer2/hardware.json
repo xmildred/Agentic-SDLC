@@ -1,0 +1,68 @@
+{
+  "bom_items": [
+    {
+      "component": "Microcontroller Unit (MCU)",
+      "part_number_example": "ATmega328P (e.g., on Arduino Nano compatible board)",
+      "quantity": 1,
+      "description": "8-bit AVR MCU, 16MHz, 32KB Flash, 2KB RAM. Selected for simplicity, widespread support, and ample resources for continuous operation and I2C peripherals.",
+      "power_requirements": "5V DC"
+    },
+    {
+      "component": "Digital Temperature Sensor",
+      "part_number_example": "BME280 Module",
+      "quantity": 1,
+      "description": "Digital environmental sensor providing temperature (also pressure and humidity, though only temperature is used). I2C interface for simple integration and accurate readings.",
+      "power_requirements": "3.3V - 5V DC (module dependent)"
+    },
+    {
+      "component": "LCD Display",
+      "part_number_example": "16x2 Character LCD with I2C PCF8574 adapter",
+      "quantity": 1,
+      "description": "Standard 16-character, 2-line Liquid Crystal Display for continuous temperature output. I2C adapter simplifies wiring and firmware by reducing pin count.",
+      "power_requirements": "5V DC"
+    },
+    {
+      "component": "Power Supply Module",
+      "part_number_example": "5V DC Wall Adapter (e.g., USB charger) with USB-B or DC Jack breakout",
+      "quantity": 1,
+      "description": "Converts mains AC to regulated 5V DC for powering the MCU and peripherals. No battery required as per technical goals.",
+      "power_requirements": "Mains AC input, 5V DC output"
+    }
+  ],
+  "pin_map": {
+    "MCU_ATmega328P": {
+      "I2C_SDA": {
+        "MCU_Pin": "A4",
+        "Connected_To": [
+          "BME280_SDA",
+          "LCD_SDA"
+        ],
+        "Description": "I2C Data Line"
+      },
+      "I2C_SCL": {
+        "MCU_Pin": "A5",
+        "Connected_To": [
+          "BME280_SCL",
+          "LCD_SCL"
+        ],
+        "Description": "I2C Clock Line"
+      },
+      "Power_5V": {
+        "MCU_Pin": "5V",
+        "Connected_To": [
+          "BME280_VCC",
+          "LCD_VCC"
+        ],
+        "Description": "Main 5V power rail. Ensure BME280 module is 5V tolerant or has an onboard regulator."
+      },
+      "Ground": {
+        "MCU_Pin": "GND",
+        "Connected_To": [
+          "BME280_GND",
+          "LCD_GND"
+        ],
+        "Description": "Common Ground"
+      }
+    }
+  }
+}

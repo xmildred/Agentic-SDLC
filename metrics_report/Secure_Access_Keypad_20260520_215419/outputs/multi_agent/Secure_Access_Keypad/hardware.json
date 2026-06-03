@@ -1,0 +1,87 @@
+{
+  "mcu_soc": {
+    "name": "Espressif ESP32-S3-WROOM-1 Module",
+    "key_specs": [
+      "Dual-core Xtensa LX7 (up to 240MHz)",
+      "512KB SRAM, 8MB SPI Flash",
+      "Integrated 2.4 GHz Wi-Fi (802.11 b/g/n) & Bluetooth LE 5.0",
+      "Hardware Cryptography Accelerators (AES, SHA, RSA, ECC)",
+      "Secure Boot, Flash Encryption, Secure OTP",
+      "Ample GPIOs, I2C, SPI, UART, ADC"
+    ],
+    "reasoning": "Meets all processing, connectivity, and security requirements with integrated Wi-Fi and robust hardware security features for TLS and cryptographic operations."
+  },
+  "input_keypad": {
+    "name": "4x4 Matrix Membrane Keypad",
+    "key_specs": [
+      "16 keys (0-9, A-D, *, #)",
+      "8-pin interface (4 rows, 4 columns)"
+    ],
+    "reasoning": "Standard, reliable input for multi-digit PIN entry."
+  },
+  "tamper_detection_sensor": {
+    "name": "NO/NC Magnetic Reed Switch",
+    "key_specs": [
+      "Normally Open (NO) / Normally Closed (NC) configurable"
+    ],
+    "reasoning": "Simple, low-power, and effective for detecting enclosure breaches."
+  },
+  "movement_impact_sensor": {
+    "name": "MPU-6050 3-Axis Accelerometer & Gyroscope",
+    "key_specs": [
+      "I2C interface",
+      "Programmable Full-Scale Range (FSR)",
+      "Integrated Digital Motion Processor (DMP)"
+    ],
+    "reasoning": "Detects physical movement, vibration, or impact for enhanced tamper resistance."
+  },
+  "access_control_output": {
+    "name": "Single-Channel 5V Relay Module",
+    "key_specs": [
+      "Optically isolated input",
+      "Output capacity: up to 10A @ 250VAC / 30VDC"
+    ],
+    "reasoning": "Provides a robust, isolated interface for controlling an electronic door lock mechanism."
+  },
+  "power_source": {
+    "name": "18650 Li-ion Battery (3.7V, 3000mAh) with TP4056-based charging circuit/PMIC",
+    "key_specs": [
+      "Rechargeable Li-ion cell (3000mAh capacity)",
+      "Integrated charging and power management for safety and longevity"
+    ],
+    "reasoning": "Provides critical battery backup during power outages or for primary operation in low-power scenarios, ensuring continuous availability of the access control system."
+  },
+  "pin_map": {
+    "MCU_Model": "ESP32-S3-WROOM-1",
+    "keypad_rows": {
+      "R1": "GPIO0",
+      "R2": "GPIO1",
+      "R3": "GPIO2",
+      "R4": "GPIO3"
+    },
+    "keypad_columns": {
+      "C1": "GPIO4 (Input, Pull-up)",
+      "C2": "GPIO5 (Input, Pull-up)",
+      "C3": "GPIO6 (Input, Pull-up)",
+      "C4": "GPIO7 (Input, Pull-up)"
+    },
+    "tamper_switch": {
+      "input": "GPIO8 (Input, Pull-up)"
+    },
+    "accelerometer_mpu6050": {
+      "SDA": "GPIO9",
+      "SCL": "GPIO10"
+    },
+    "relay_control": {
+      "output": "GPIO11"
+    },
+    "status_led": {
+      "output": "GPIO12"
+    },
+    "debug_uart": {
+      "TX": "GPIO43",
+      "RX": "GPIO44",
+      "note": "For programming and console debugging; can use internal USB-JTAG during development for some ESP32-S3 variants, or these dedicated pins for external UART."
+    }
+  }
+}

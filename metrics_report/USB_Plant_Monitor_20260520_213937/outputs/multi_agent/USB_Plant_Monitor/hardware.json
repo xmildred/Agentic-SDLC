@@ -1,0 +1,90 @@
+{
+  "components": [
+    {
+      "name": "Microcontroller",
+      "model": "Microchip ATtiny85-20PU",
+      "type": "MCU",
+      "description": "8-bit AVR RISC-based microcontroller, 8KB Flash, 512B EEPROM, 512B SRAM, 4-channel 10-bit ADC, 6 configurable I/O pins. Selected for low-cost, minimal components, and sufficient I/O.",
+      "power_supply": "2.7V - 5.5V DC (operating directly from 5V USB)",
+      "pins_used": {
+        "PB2 (Pin 7 / ADC1)": "Soil Moisture Sensor (Analog Out)",
+        "PB0 (Pin 5)": "Red LED Anode",
+        "PB1 (Pin 6)": "Green LED Anode",
+        "VCC (Pin 8)": "5V Power Input",
+        "GND (Pin 4)": "Ground"
+      }
+    },
+    {
+      "name": "Soil Moisture Sensor",
+      "model": "Generic Analog Resistive Soil Moisture Sensor Module (e.g., YL-69)",
+      "type": "Sensor",
+      "interface": "Analog (ADC)",
+      "power_supply": "3.3V - 5V DC (powered by 5V rail)",
+      "pins_connected": {
+        "VCC": "5V",
+        "GND": "GND",
+        "AOUT": "ATtiny85 PB2 (Pin 7 / ADC1)"
+      }
+    },
+    {
+      "name": "Red LED",
+      "model": "Standard 5mm Red LED",
+      "type": "Actuator",
+      "interface": "GPIO",
+      "power_supply": "Driven by ATtiny85 GPIO",
+      "pins_connected": {
+        "Anode": "ATtiny85 PB0 (Pin 5) via 220 Ohm resistor",
+        "Cathode": "GND"
+      }
+    },
+    {
+      "name": "Green LED",
+      "model": "Standard 5mm Green LED",
+      "type": "Actuator",
+      "interface": "GPIO",
+      "power_supply": "Driven by ATtiny85 GPIO",
+      "pins_connected": {
+        "Anode": "ATtiny85 PB1 (Pin 6) via 220 Ohm resistor",
+        "Cathode": "GND"
+      }
+    },
+    {
+      "name": "Current Limiting Resistor for Red LED",
+      "model": "220 Ohm, 1/4W",
+      "type": "Passive Component",
+      "description": "Limits current for Red LED"
+    },
+    {
+      "name": "Current Limiting Resistor for Green LED",
+      "model": "220 Ohm, 1/4W",
+      "type": "Passive Component",
+      "description": "Limits current for Green LED"
+    },
+    {
+      "name": "Decoupling Capacitor",
+      "model": "0.1uF Ceramic Capacitor",
+      "type": "Passive Component",
+      "description": "For ATtiny85 VCC/GND, to stabilize power supply."
+    },
+    {
+      "name": "USB Power Input",
+      "model": "USB Micro-B Port / Direct USB Cable connection",
+      "type": "Power Source",
+      "description": "Provides 5V DC regulated power from a standard USB wall charger.",
+      "pins_connected": {
+        "VBUS": "5V system rail",
+        "GND": "System GND"
+      }
+    }
+  ],
+  "system_power_flow": {
+    "input": "5V DC from USB power source",
+    "regulation": "No additional voltage regulation needed as ATtiny85 and selected sensor operate at 5V.",
+    "output_to_components": {
+      "Microcontroller": "5V",
+      "Soil Moisture Sensor": "5V",
+      "LEDs": "Driven by 5V GPIO with series resistors"
+    }
+  },
+  "justification": "The ATtiny85 was chosen for its extreme low cost, compact size, sufficient onboard peripherals (ADC, GPIOs), and ability to operate directly from a 5V USB power supply without additional voltage regulators, aligning perfectly with the 'simplicity' and 'minimal components' requirements. The selected components provide the necessary analog input for soil moisture and two digital outputs for the LEDs, fulfilling all functional requirements with a lean BOM."
+}

@@ -1,0 +1,6 @@
+1.  **Temperature Sensing**: The device must integrate a digital temperature sensor capable of accurately measuring indoor ambient temperatures.
+2.  **Measurement Interval**: The temperature sensor must be read and updated at least once every minute.
+3.  **Data Display**: An LCD screen must be incorporated to provide a constant, real-time display of the current measured room temperature.
+4.  **Power Supply**: The device will be powered directly from a standard wall outlet (AC mains). An integrated AC-DC power conversion module is required. Battery power or advanced power management features (e.g., deep sleep modes) are not necessary.
+5.  **Operational Environment**: The device is intended for indoor use.
+6.  **Maintainability**: Hardware components should be selected to facilitate simple and readable software implementation.

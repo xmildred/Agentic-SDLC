@@ -1,0 +1,17 @@
+1. **Input/Output Interface:**
+   *   Integrate a physical numeric keypad for user PIN entry.
+   *   Provide a digital or relay output interface to control an external door lock mechanism (e.g., strike, magnetic lock).
+2. **Local Processing Capabilities:**
+   *   The device must incorporate a processor capable of performing cryptographic hashing (specifically SHA-256) on user-entered PINs locally.
+3. **Connectivity:**
+   *   Include a Wi-Fi module for wireless network connectivity (e.g., 2.4GHz 802.11b/g/n) to communicate with a cloud database endpoint.
+4. **Data Security - On-Device:**
+   *   The device shall not store any plain-text PINs or user credentials persistently or temporarily after initial input and hashing.
+   *   All sensitive data processing (e.g., PIN hashing) must occur locally.
+5. **Communication Security:**
+   *   Implement robust secure communication protocols (e.g., TLS 1.2/1.3 with strong ciphers) for all Wi-Fi transmissions to the cloud database endpoint.
+6. **Physical Tamper Resistance:**
+   *   The device and its enclosure must be designed to be resilient against physical tampering, including but not limited to, unauthorized opening, physical attacks, and attempts to extract firmware or sensitive data.
+   *   Consider integrating tamper detection mechanisms (e.g., enclosure tamper switch, accelerometer for unauthorized movement).
+7. **Cloud Integration:**
+   *   Capability to formulate, transmit, and receive responses from a specified cloud database API endpoint for access verification, based on the securely transmitted hashed PIN.

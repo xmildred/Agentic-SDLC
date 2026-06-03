@@ -1,0 +1,66 @@
+{
+  "current_agent": "hardware_architect",
+  "content": "As the Hardware Architect, I have evaluated the technical goals and selected the core physical components (MCU, Battery, Sensors) required for the IoT device. My focus has been on ensuring that each selection directly addresses the specified requirements, particularly concerning cryptographic capabilities, network connectivity, and physical security.\n\n**Component Selection Rationale:**\n\n1.  **Microcontroller Unit (MCU): ESP32-WROOM-32E Module**\n    *   **Rationale:** This module was chosen for its integrated Wi-Fi (IEEE 802.11 b/g/n) capabilities, directly fulfilling the 'Network Connectivity' goal (Goal #3). It features a powerful dual-core Xtensa LX6 processor (up to 240MHz) and 520KB SRAM, which is more than sufficient for running the network stack, TLS libraries, and application logic. Crucially, the ESP32-D0WD-V3 chip within the module includes dedicated hardware cryptographic accelerators (AES, SHA, RSA, ECC). These accelerators are essential for efficient on-device SHA-256 hashing (Goal #2) and for establishing secure communication channels (TLS/SSL/HTTPS) with minimal performance overhead (Goal #4). The integrated 4MB SPI Flash memory provides ample space for firmware, root certificates, and application data. Furthermore, the ESP32 platform supports secure boot, contributing to the 'Physical Tamper Resistance' goal (Goal #6) by ensuring firmware integrity.\n\n2.  **Battery: 3.7V 2000mAh Lithium Polymer (LiPo)**\n    *   **Rationale:** While specific power requirements were not detailed, a 3.7V 2000mAh LiPo battery is a standard, robust choice for portable IoT devices. This capacity provides a reasonable operational duration for the Wi-Fi enabled MCU and peripherals, implying the device is designed for standalone use without constant external power.\n\n3.  **Input Interface: 4x4 Matrix Membrane Keypad**\n    *   **Rationale:** This standard keypad type directly addresses the 'Input Interface' goal (Goal #1) for user PIN entry. It requires 8 GPIO pins for matrix scanning (4 rows, 4 columns), which the ESP32 has in abundance.\n\n4.  **Tamper Detection Sensor: Normally Closed (NC) Microswitch**\n    *   **Rationale:** A simple, cost-effective microswitch is selected to serve as the tamper detection mechanism. When integrated with the device's enclosure, an opening or intrusion would trigger the switch, changing its state. This change can be detected by an MCU GPIO input, satisfying the 'Physical Tamper Resistance' goal (Goal #6) by enabling the device to detect and potentially react to tampering attempts.\n\n**BOM & Pin Map Generation:**\n\nThe following components and their pin assignments have been specified to meet the technical goals.",
+  "shared_blackboard": {
+    "technical_goals": "1.  **Input Interface:** Implement a physical keypad interface capable of accepting multi-digit PIN inputs.\n2.  **Cryptographic Hashing:** Implement on-device SHA-256 hashing functionality for user-entered PINs.\n3.  **Network Connectivity:** Provide Wi-Fi (IEEE 802.11 b/g/n) connectivity.\n4.  **Secure Communication:** Establish secure communication channels (e.g., TLS/SSL, HTTPS) for transmitting hashed PINs to a specified cloud database endpoint.\n5.  **Data Security:** Ensure no plain-text PINs or sensitive user credentials are stored locally on the device in any persistent or easily retrievable form.\n6.  **Physical Security:** Design for resilience against physical tampering, incorporating features such as a secure enclosure, tamper detection mechanisms, and potentially secure boot/firmware integrity checks.",
+    "bom_and_pinmap": {
+      "bill_of_materials": [
+        {
+          "component": "Microcontroller Module",
+          "model": "ESP32-WROOM-32E",
+          "quantity": 1,
+          "notes": "Integrated Wi-Fi 802.11 b/g/n, Dual-core Xtensa LX6 CPU, 520KB SRAM, 4MB Flash, Hardware Cryptographic Accelerators (AES, SHA, RSA, ECC), Secure Boot capable. Handles network connectivity, cryptographic hashing, and secure communication."
+        },
+        {
+          "component": "Battery",
+          "model": "Lithium Polymer (LiPo)",
+          "capacity": "3.7V 2000mAh",
+          "quantity": 1,
+          "notes": "Provides portable power for the device. Assumes an external battery management/charging circuit will be implemented in the power design."
+        },
+        {
+          "component": "Input Interface",
+          "model": "4x4 Matrix Membrane Keypad",
+          "quantity": 1,
+          "notes": "Physical keypad for user PIN entry."
+        },
+        {
+          "component": "Tamper Detection Sensor",
+          "model": "Normally Closed (NC) Microswitch (e.g., Omron D2HW-BR251M or equivalent)",
+          "quantity": 1,
+          "notes": "Detects physical enclosure tampering."
+        }
+      ],
+      "pin_map": {
+        "MCU": "ESP32-WROOM-32E (ESP32-D0WD-V3 chip)",
+        "connections": [
+          {
+            "peripheral": "Keypad (4x4 Matrix)",
+            "pins": {
+              "Row 1": "GPIO16",
+              "Row 2": "GPIO17",
+              "Row 3": "GPIO18",
+              "Row 4": "GPIO19",
+              "Column 1": "GPIO21",
+              "Column 2": "GPIO22",
+              "Column 3": "GPIO23",
+              "Column 4": "GPIO25"
+            },
+            "notes": "8 GPIOs for keypad scanning. Firmware will implement matrix scanning logic."
+          },
+          {
+            "peripheral": "Tamper Sensor",
+            "pins": {
+              "Switch Output": "GPIO34"
+            },
+            "notes": "GPIO34 is an input-only pin on ESP32, suitable for this purpose. Connect to NC microswitch. Firmware will configure as input with internal pull-up/pull-down and interrupt on state change."
+          }
+        ]
+      }
+    },
+    "source_code": null,
+    "security_status": "PENDING"
+  },
+  "iteration_count": 0,
+  "assigned_to": "firmware_engineer"
+}

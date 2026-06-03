@@ -1,0 +1,56 @@
+{
+  "bom": [
+    {
+      "component": "Microcontroller Unit (MCU)",
+      "name": "ESP32-WROOM-32 Development Board",
+      "quantity": 1,
+      "description": "Powerful Wi-Fi & Bluetooth MCU, suitable for continuous operation, easy to program with Arduino IDE."
+    },
+    {
+      "component": "Temperature Sensor",
+      "name": "DS18B20 Digital Temperature Sensor",
+      "quantity": 1,
+      "description": "Accurate digital temperature sensor with 1-Wire interface."
+    },
+    {
+      "component": "Display",
+      "name": "16x2 Character LCD Module with I2C PCF8574 Adapter",
+      "quantity": 1,
+      "description": "Standard character LCD with I2C adapter for simplified wiring (2 pins instead of ~7)."
+    },
+    {
+      "component": "Resistor",
+      "name": "4.7k Ohm Resistor",
+      "quantity": 1,
+      "description": "Pull-up resistor for DS18B20 1-Wire data line."
+    },
+    {
+      "component": "Power Supply",
+      "name": "5V/1A AC-to-DC USB Wall Adapter",
+      "quantity": 1,
+      "description": "Standard USB wall adapter to power the ESP32 development board (assumed off-the-shelf)."
+    },
+    {
+      "component": "Connectors/Cables",
+      "name": "Jumper Wires & Micro USB Cable",
+      "quantity": "As needed",
+      "description": "For connecting components and programming the ESP32."
+    }
+  ],
+  "pin_map": {
+    "ESP32-WROOM-32 Development Board": {
+      "DS18B20 Temperature Sensor": {
+        "DATA": "GPIO 4",
+        "VCC": "3.3V",
+        "GND": "GND",
+        "Notes": "4.7k Ohm pull-up resistor required between DATA and VCC."
+      },
+      "16x2 Character LCD (via I2C PCF8574)": {
+        "SDA": "GPIO 21 (I2C SDA)",
+        "SCL": "GPIO 22 (I2C SCL)",
+        "VCC": "5V",
+        "GND": "GND"
+      }
+    }
+  }
+}

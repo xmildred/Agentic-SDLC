@@ -1,0 +1,67 @@
+{
+  "mcu": {
+    "name": "ESP32-WROOM-32U Module",
+    "processor": "Dual-core Xtensa LX6 (up to 240 MHz)",
+    "ram": "520 KB SRAM",
+    "flash": "4 MB SPI Flash",
+    "connectivity": "Wi-Fi 802.11 b/g/n, Bluetooth v4.2 BR/EDR & BLE",
+    "power_supply": "3.3V DC (LDO/Buck converter from battery/USB required)",
+    "features": [
+      "Hardware cryptographic accelerators (AES, SHA, RSA, ECC)",
+      "Secure Boot",
+      "Flash Encryption",
+      "Rich peripheral set (GPIO, SPI, I2C, UART, ADC, DAC)"
+    ]
+  },
+  "battery": {
+    "type": "LiPo Rechargeable Battery",
+    "voltage": "3.7V nominal",
+    "capacity": "2500 mAh",
+    "estimated_life_standby": "Several weeks (highly dependent on power management and Wi-Fi usage)"
+  },
+  "input_sensors": [
+    {
+      "name": "4x4 Matrix Keypad",
+      "type": "Tactile switch matrix",
+      "interface": "8x GPIO (4 rows, 4 columns)",
+      "description": "Physical interface for PIN entry."
+    },
+    {
+      "name": "Tamper Detection Switch",
+      "type": "Mechanical contact switch (NC - Normally Closed)",
+      "interface": "1x GPIO",
+      "description": "Detects unauthorized opening of the device enclosure."
+    }
+  ],
+  "power_management": {
+    "name": "LDO Regulator (e.g., AMS1117-3.3)",
+    "input_voltage": "3.7V - 5V (from battery or USB)",
+    "output_voltage": "3.3V",
+    "output_current": "Up to 1A (sufficient for ESP32 peak current)",
+    "description": "Regulates power for the MCU and peripherals. A more advanced PMIC would be recommended for optimized battery life."
+  },
+  "pin_map": {
+    "mcu_model": "ESP32-WROOM-32U",
+    "keypad": {
+      "rows_outputs": {
+        "ROW1": "GPIO25",
+        "ROW2": "GPIO26",
+        "ROW3": "GPIO27",
+        "ROW4": "GPIO13"
+      },
+      "columns_inputs": {
+        "COL1": "GPIO32 (internal pull-up)",
+        "COL2": "GPIO33 (internal pull-up)",
+        "COL3": "GPIO34 (internal pull-up, input-only)",
+        "COL4": "GPIO35 (internal pull-up, input-only)"
+      }
+    },
+    "tamper_switch": {
+      "detection_pin": "GPIO36 (internal pull-up, input-only, NC configuration expected)"
+    },
+    "power": {
+      "vcc_3v3": "MCU 3.3V power input",
+      "gnd": "Ground"
+    }
+  }
+}

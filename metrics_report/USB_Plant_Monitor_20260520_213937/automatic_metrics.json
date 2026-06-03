@@ -1,0 +1,39 @@
+[
+  {
+    "system": "single_agent",
+    "source": "workspace\\Projects\\single_agent_output.json",
+    "success": true,
+    "failure_reason": null,
+    "completeness": 1.0,
+    "present_fields": 5,
+    "expected_fields": 5,
+    "missing_fields": [],
+    "iteration_count": 1,
+    "response_time_seconds": null,
+    "estimated_output_tokens": 2511,
+    "estimated_total_tokens": null
+  },
+  {
+    "system": "multi_agent",
+    "source": "projects\\USB_Plant_Monitor",
+    "success": false,
+    "failure_reason": "C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\core\\llm.py:4: FutureWarning: \n\nAll support for the `google.generativeai` package has ended. It will no longer be receiving \nupdates or bug fixes. Please switch to the `google.genai` package as soon as possible.\nSee README for more details:\n\nhttps://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md\n\n  import google.generativeai as genai\nTraceback (most recent call last):\n  File \"C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\main.py\", line 132, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\main.py\", line 101, in main\n    print(f\"\\n\\u2705 PIPELINE COMPLETED SUCCESSFULLY! Files saved to projects/{project_name}/\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\korku\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\encodings\\cp1254.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2705' in position 2: character maps to <undefined>",
+    "measurement_warnings": [],
+    "completeness": 1.0,
+    "present_fields": 4,
+    "expected_fields": 4,
+    "missing_fields": [],
+    "iteration_count": 1,
+    "response_time_seconds": 114.6164,
+    "estimated_output_tokens": 4279,
+    "estimated_total_tokens": null,
+    "security_status": "PASS",
+    "pipeline_completed": false,
+    "pipeline_deadlock": false,
+    "process_returncode": 1,
+    "stdout_tail": "**Bugs:** The `source_code` is simple, direct, and implements the specified logic correctly. Pin assignments, ADC initialization, ADC reading, and LED control logic (`if-else` with bitwise operations) are standard and correctly applied for the ATtiny85. The `_delay_ms` function implements the required measurement interval. No logical bugs or programming errors were detected within the scope of the project's functionality.\n*   **Conclusion:** No logical violations (security gaps or bugs) detected.\n\n**3. Failure Handling (Graceful Exit) Check:**\n*   The `iteration_count` is 0, which is well below the threshold of 3. Therefore, no 'Engineering Deadlock Report' is required at this stage.\n\n**4. Final Approval:**\n*   All physical constraints (memory, pins, power) are balanced.\n*   All logical constraints (security, bugs) are balanced, with `security_status` being \"PASS\".\n\nAll conditions for final approval have been met. FINAL_APPROVAL.\nNext assigned to: system\n\n--- Iteration 1 completed ---\n",
+    "stderr_tail": "ee README for more details:\n\nhttps://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md\n\n  import google.generativeai as genai\nTraceback (most recent call last):\n  File \"C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\main.py\", line 132, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Users\\korku\\Downloads\\agentic_sdlc2 (2)\\agentic_sdlc2\\agentic_sdlc2\\agentic_sdlc\\main.py\", line 101, in main\n    print(f\"\\n\\u2705 PIPELINE COMPLETED SUCCESSFULLY! Files saved to projects/{project_name}/\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\korku\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\encodings\\cp1254.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\u2705' in position 2: character maps to <undefined>\n",
+    "stdout_path": "metrics_report\\USB_Plant_Monitor_20260520_213937\\terminal\\multi_agent_stdout.txt",
+    "stderr_path": "metrics_report\\USB_Plant_Monitor_20260520_213937\\terminal\\multi_agent_stderr.txt"
+  }
+]

@@ -1,0 +1,6 @@
+1.  **Input Interface:** Implement a physical keypad interface capable of accepting multi-digit PIN inputs.
+2.  **Cryptographic Hashing:** Implement on-device SHA-256 hashing functionality for user-entered PINs.
+3.  **Network Connectivity:** Provide Wi-Fi (IEEE 802.11 b/g/n) connectivity.
+4.  **Secure Communication:** Establish secure communication channels (e.g., TLS/SSL, HTTPS) for transmitting hashed PINs to a specified cloud database endpoint.
+5.  **Data Security:** Ensure no plain-text PINs or sensitive user credentials are stored locally on the device in any persistent or easily retrievable form.
+6.  **Physical Security:** Design for resilience against physical tampering, incorporating features such as a secure enclosure, tamper detection mechanisms, and potentially secure boot/firmware integrity checks.

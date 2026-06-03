@@ -1,0 +1,135 @@
+{
+  "bom": [
+    {
+      "component": "Microcontroller (MCU)",
+      "part": "Microchip ATmega328P-AU",
+      "key_specs": "8-bit AVR, 32KB Flash, 2KB SRAM, 6x ADC, 23x GPIO, 20MHz max, 2.7V-5.5V, TQFP-32 package",
+      "quantity": 1
+    },
+    {
+      "component": "Analog Sensor",
+      "part": "Generic Capacitive Soil Moisture Sensor Module",
+      "key_specs": "3.3V-5V operating voltage, Analog Output",
+      "quantity": 1
+    },
+    {
+      "component": "LED (Red)",
+      "part": "Standard SMD LED, Red",
+      "key_specs": "Forward Voltage ~2V, Forward Current ~10-20mA (e.g., 0805/0603 package)",
+      "quantity": 1
+    },
+    {
+      "component": "LED (Green)",
+      "part": "Standard SMD LED, Green",
+      "key_specs": "Forward Voltage ~2.2V, Forward Current ~10-20mA (e.g., 0805/0603 package)",
+      "quantity": 1
+    },
+    {
+      "component": "Resistor (for Red LED)",
+      "part": "SMD Resistor",
+      "key_specs": "220 Ohm, 1/10W (e.g., 0805/0603 package)",
+      "quantity": 1
+    },
+    {
+      "component": "Resistor (for Green LED)",
+      "part": "SMD Resistor",
+      "key_specs": "220 Ohm, 1/10W (e.g., 0805/0603 package)",
+      "quantity": 1
+    },
+    {
+      "component": "Power Connector",
+      "part": "USB Micro-B Female Connector",
+      "key_specs": "5-pin, SMD, for 5V power input",
+      "quantity": 1
+    },
+    {
+      "component": "Decoupling Capacitor (MCU VCC)",
+      "part": "Ceramic Capacitor",
+      "key_specs": "0.1uF, 16V (e.g., 0603/0805 package)",
+      "quantity": 1
+    },
+    {
+      "component": "Bulk Capacitor (Power input)",
+      "part": "Ceramic Capacitor",
+      "key_specs": "10uF, 10V (e.g., 0805 package)",
+      "quantity": 1
+    },
+    {
+      "component": "Crystal Oscillator",
+      "part": "SMD Crystal",
+      "key_specs": "16MHz (e.g., HC-49/US SMD package)",
+      "quantity": 1
+    },
+    {
+      "component": "Capacitors for Crystal",
+      "part": "Ceramic Capacitor",
+      "key_specs": "22pF, 16V (e.g., 0603/0805 package)",
+      "quantity": 2
+    },
+    {
+      "component": "Pull-up Resistor (Reset Pin)",
+      "part": "SMD Resistor",
+      "key_specs": "10k Ohm, 1/10W (e.g., 0603/0805 package)",
+      "quantity": 1
+    },
+    {
+      "component": "Optional Reset Pushbutton",
+      "part": "Tactile Switch",
+      "key_specs": "Momentary, Normally Open, SMD",
+      "quantity": 1
+    }
+  ],
+  "pin_map": {
+    "MCU": "ATmega328P-AU (TQFP-32 package)",
+    "connections": [
+      {
+        "function": "Power (MCU)",
+        "mcu_pins": "VCC (Pin 4, Pin 6), AVCC (Pin 28)",
+        "connected_to": "5V DC from USB Micro-B"
+      },
+      {
+        "function": "Ground (MCU)",
+        "mcu_pins": "GND (Pin 5, Pin 7)",
+        "connected_to": "Ground from USB Micro-B"
+      },
+      {
+        "function": "Analog Reference",
+        "mcu_pins": "AREF (Pin 27)",
+        "connected_to": "0.1uF capacitor to GND (for stable internal Vref)"
+      },
+      {
+        "function": "Soil Moisture Sensor Input",
+        "mcu_pin": "ADC0/PC0 (Pin 23)",
+        "connected_to": "Analog Output of Soil Moisture Sensor Module"
+      },
+      {
+        "function": "Soil Moisture Sensor Power",
+        "connected_to": "5V DC"
+      },
+      {
+        "function": "Soil Moisture Sensor Ground",
+        "connected_to": "Ground"
+      },
+      {
+        "function": "Red LED Output (Low Moisture)",
+        "mcu_pin": "PD5 (Digital Pin 5, Physical Pin 11)",
+        "connected_to": "Anode of Red LED (via 220 Ohm resistor), Cathode to GND"
+      },
+      {
+        "function": "Green LED Output (Sufficient Moisture)",
+        "mcu_pin": "PD6 (Digital Pin 6, Physical Pin 12)",
+        "connected_to": "Anode of Green LED (via 220 Ohm resistor), Cathode to GND"
+      },
+      {
+        "function": "Crystal Oscillator",
+        "mcu_pins": "XTAL1 (Pin 9), XTAL2 (Pin 10)",
+        "connected_to": "16MHz Crystal with 2x 22pF capacitors to GND"
+      },
+      {
+        "function": "Reset Circuit",
+        "mcu_pin": "RST (Pin 1)",
+        "connected_to": "10k Ohm pull-up resistor to 5V (optional pushbutton from RST to GND)"
+      }
+    ]
+  }
+}

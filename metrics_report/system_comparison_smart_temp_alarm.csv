@@ -1,0 +1,3 @@
+system,source,accuracy,consistency,latency_seconds,estimated_cost_tokens,failure_rate,user_satisfaction_proxy,success,completeness,completed,security_pass,verifier_pass,llm_calls,verifier_runs,feedback_loops
+Original System,projects\Smart_Temp_Alarm_Test,1.0,1.0,,4470,0.0,1.0,True,1.0,True,True,True,,,
+Improved System,projects_improved\Smart_Temp_Alarm_Test,1.0,1.0,,18922,0.0,1.0,True,1.0,True,True,True,5,5,0

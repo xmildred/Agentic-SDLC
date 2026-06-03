@@ -1,0 +1,127 @@
+{
+  "bill_of_materials": [
+    {
+      "component": "Microcontroller Unit (MCU)",
+      "model": "Espressif ESP32-WROOM-32E Module",
+      "specifications": {
+        "flash_memory": "4MB (SPI Flash)",
+        "ram_memory": "520KB (SRAM)",
+        "processor": "Dual-core Xtensa LX6",
+        "wireless_connectivity": "2.4GHz 802.11b/g/n Wi-Fi",
+        "security_features": "Secure Boot, Flash Encryption, Hardware Cryptographic Accelerators (SHA, AES, RSA, ECC)"
+      },
+      "purpose": "Main processing, Wi-Fi communication, cryptographic operations, GPIO control."
+    },
+    {
+      "component": "Battery",
+      "model": "Lithium Polymer (LiPo) Battery",
+      "specifications": {
+        "voltage": "3.7V",
+        "capacity": "2000mAh",
+        "features": "Integrated Protection Circuit Module (PCM)"
+      },
+      "purpose": "Primary power source for standalone operation."
+    },
+    {
+      "component": "Input Device",
+      "model": "4x4 Matrix Numeric Keypad",
+      "specifications": {
+        "interface": "8-wire GPIO matrix (4 rows, 4 columns)"
+      },
+      "purpose": "User PIN entry."
+    },
+    {
+      "component": "Output Device",
+      "model": "5V Single Channel Relay Module",
+      "specifications": {
+        "type": "Electromechanical Relay",
+        "control_voltage": "5V DC"
+      },
+      "purpose": "Control external door lock mechanism."
+    },
+    {
+      "component": "Sensor (Tamper Detection - Movement)",
+      "model": "MPU6050 Accelerometer/Gyroscope",
+      "specifications": {
+        "axis": "3-Axis Accelerometer, 3-Axis Gyroscope",
+        "interface": "I2C"
+      },
+      "purpose": "Detect unauthorized physical movement or attacks."
+    },
+    {
+      "component": "Sensor (Tamper Detection - Enclosure)",
+      "model": "SPST (Single-Pole Single-Throw) Tactile Switch",
+      "specifications": {
+        "type": "Momentary contact",
+        "configuration": "Normally Open (NO) or Normally Closed (NC) as appropriate"
+      },
+      "purpose": "Detect unauthorized opening of the device enclosure."
+    },
+    {
+      "component": "Power Management",
+      "model": "TP4056 (or similar LiPo charger IC) + DC-DC Converter",
+      "specifications": {
+        "input_voltage": "5V DC (e.g., USB)",
+        "output_voltage": "3.3V DC regulated"
+      },
+      "purpose": "Charge LiPo battery and provide stable 3.3V power to MCU and peripherals."
+    },
+    {
+      "component": "Passives",
+      "model": "Resistors, Capacitors, LEDs (Status Indication)",
+      "specifications": {
+        "values": "Various"
+      },
+      "purpose": "Circuit stability, current limiting, voltage division, status indication."
+    }
+  ],
+  "pin_map": {
+    "mcu": "Espressif ESP32-WROOM-32E",
+    "pin_assignments": [
+      {
+        "component": "MPU6050 Accelerometer",
+        "interface": "I2C",
+        "mcu_pins": {
+          "GPIO21": "SDA (Data Line)",
+          "GPIO22": "SCL (Clock Line)"
+        }
+      },
+      {
+        "component": "4x4 Numeric Keypad",
+        "interface": "GPIO (Matrix Scan)",
+        "mcu_pins": {
+          "GPIO16": "Keypad Row 1 (Output)",
+          "GPIO17": "Keypad Row 2 (Output)",
+          "GPIO4": "Keypad Row 3 (Output)",
+          "GPIO5": "Keypad Row 4 (Output)",
+          "GPIO18": "Keypad Column 1 (Input, with internal pull-up)",
+          "GPIO19": "Keypad Column 2 (Input, with internal pull-up)",
+          "GPIO23": "Keypad Column 3 (Input, with internal pull-up)",
+          "GPIO25": "Keypad Column 4 (Input, with internal pull-up)"
+        }
+      },
+      {
+        "component": "5V Single Channel Relay Module",
+        "interface": "GPIO (Digital Output)",
+        "mcu_pins": {
+          "GPIO26": "Relay_IN (Output, via NPN transistor driver)"
+        }
+      },
+      {
+        "component": "Enclosure Tamper Switch",
+        "interface": "GPIO (Digital Input)",
+        "mcu_pins": {
+          "GPIO34": "Tamper_SW (Input, internal pull-up, connect to GND when tampered)"
+        }
+      },
+      {
+        "component": "Power System",
+        "interface": "Power Rails",
+        "mcu_pins": {
+          "3V3": "Regulated 3.3V DC Power Input",
+          "GND": "Ground"
+        }
+      }
+    ]
+  }
+}

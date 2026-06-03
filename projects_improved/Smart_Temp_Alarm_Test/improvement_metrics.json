@@ -1,0 +1,17 @@
+{
+  "system": "improved_multi_agent",
+  "llm_calls": 5,
+  "estimated_prompt_tokens": 10264,
+  "estimated_response_tokens": 8658,
+  "agent_prompt_tokens": {
+    "requirements_strategist": 394,
+    "hardware_architect": 688,
+    "firmware_engineer": 1417,
+    "security_auditor": 3490,
+    "master_auditor": 4275
+  },
+  "verifier_runs": 5,
+  "feedback_loops": 0,
+  "selective_context": true,
+  "output_root": "projects_improved"
+}
